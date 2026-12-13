@@ -1,0 +1,14 @@
+{
+  "name": "product-lifecycle",
+  "version": "0.1.0",
+  "description": "All three workflows in one install: discovery, planning and build-loop. Takes a client product from the first call to ongoing sprints.",
+  "author": {
+    "name": "Matt Aycoth",
+    "url": "https://github.com/maycoth"
+  },
+  "homepage": "https://github.com/maycoth/matt-aycoth-skills/tree/main/plugins/product-lifecycle",
+  "repository": "https://github.com/maycoth/matt-aycoth-skills",
+  "license": "MIT",
+  "keywords": ["workflow", "bundle", "discovery", "planning", "build"],
+  "dependencies": ["discovery", "planning", "build-loop"]
+}

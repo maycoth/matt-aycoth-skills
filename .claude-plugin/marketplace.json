@@ -1,0 +1,30 @@
+{
+  "name": "matt-aycoth-skills",
+  "description": "Claude Code workflows for taking a client product from the first call to ongoing sprints: discovery, planning and a build loop.",
+  "owner": {
+    "name": "Matt Aycoth",
+    "url": "https://github.com/maycoth"
+  },
+  "plugins": [
+    {
+      "name": "discovery",
+      "source": "./plugins/discovery",
+      "category": "workflow"
+    },
+    {
+      "name": "planning",
+      "source": "./plugins/planning",
+      "category": "workflow"
+    },
+    {
+      "name": "build-loop",
+      "source": "./plugins/build-loop",
+      "category": "workflow"
+    },
+    {
+      "name": "product-lifecycle",
+      "source": "./plugins/product-lifecycle",
+      "category": "bundle"
+    }
+  ]
+}

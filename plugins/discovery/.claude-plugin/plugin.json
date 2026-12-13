@@ -1,0 +1,13 @@
+{
+  "name": "discovery",
+  "version": "0.1.0",
+  "description": "Discovery workflow. Files client call transcripts, email threads and documents in dev-context and drafts a same-day debrief of each. One skill: capture-context.",
+  "author": {
+    "name": "Matt Aycoth",
+    "url": "https://github.com/maycoth"
+  },
+  "homepage": "https://github.com/maycoth/matt-aycoth-skills/tree/main/plugins/discovery",
+  "repository": "https://github.com/maycoth/matt-aycoth-skills",
+  "license": "MIT",
+  "keywords": ["discovery", "client-context", "debrief", "transcripts"]
+}

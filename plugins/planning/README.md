@@ -1,0 +1,154 @@
+# Planning
+
+Writes the planning docs for a product, feature or sprint by interviewing the engineer, then attacks those docs before any build starts.
+
+| | |
+|---|---|
+| Plugin | `planning` |
+| Skills | [`grill-me-write-docs`](skills/grill-me-write-docs/SKILL.md), then [`grill-my-docs`](skills/grill-my-docs/SKILL.md) |
+| Started by | A person only. Claude never starts either skill on its own. |
+| Leaves behind | Planning docs in `planning-docs/`, checked and ready to build from, and a list of open questions to send the client |
+
+## When to use it
+
+- A new product, once the first debriefs are in `dev-context/`.
+- A feature or a sprint on an existing product.
+- Before any build. No phase starts until `grill-my-docs` has run.
+
+Do not use it for a bug or a small tweak. Those need no planning docs. Use plan mode and fix it directly.
+
+## The order
+
+### 1. `grill-me-write-docs` writes the docs
+
+```
+/planning:grill-me-write-docs mvp
+```
+
+The argument is the work being planned: `mvp`, a feature name or a sprint name. It becomes the work folder under `planning-docs/`. Installed with the skills CLI, the command is `/grill-me-write-docs`.
+
+The skill reads every debrief, and on an existing product also `CLAUDE.md`, the product docs, `future.md` and the code the work will touch. On an existing product it first brings the product docs back in line with what shipped. Then it decides what to write:
+
+| Situation | It writes, in this order |
+|---|---|
+| New product | `Product.md`, `Architecture.md`, `DESIGN.md` if there is a UI, then `Requirements.md` and `Implementation-plan.md` for the first piece of work. `CLAUDE.md` and `REVIEW.md` are seeded last. |
+| Feature or sprint on an existing product | `Requirements.md` and `Implementation-plan.md` in a new work folder. A product doc changes only where this work makes it untrue. |
+| Bug or small tweak | Nothing. It says so and suggests plan mode. |
+
+For each doc it asks what it needs, proposes an outline, then takes one section at a time and writes each section into the file as soon as it is settled. Nothing depends on the end of the conversation.
+
+How it asks:
+
+- One question at a time, with its recommended answer and the reason.
+- Never what the debriefs, the docs or the code can answer.
+- Every requested solution is pushed back to the problem behind it, so each requirement states its why.
+- A question only the client can answer becomes an open question with what it blocks. Planning continues around it.
+
+It finishes by parking what did not fit in `future.md`, committing the docs, and handing you the open client questions as one message you can send.
+
+### 2. `grill-my-docs` reviews them, in a fresh session
+
+```
+/planning:grill-my-docs mvp
+```
+
+Run it in a new session, not the one that wrote the docs. A reviewer who watched the docs being written fills the gaps from memory. If the skill sees that its session wrote the docs, it stops and says so.
+
+1. **Cold read.** A subagent that has seen only the docs says what it would build in Phase 1 and what it had to guess. Every wrong answer and every guess is a finding.
+2. **Reason from the problem.** For each goal in `Product.md`, would the plan as written deliver it, and would something simpler?
+3. **Checks.** Every requirement traces to a goal and carries one verify tag. Every phase names the requirements it delivers. Open client questions block only the last phases. Nothing contradicts a debrief. Every doc is inside its line budget.
+4. **Grill.** Findings come in order of impact, with no overall verdict. The skill never changes a doc on its own. It asks you about each finding, you decide, and it writes your decision into the doc. A finding you choose to leave is recorded as an accepted risk.
+
+The docs are ready when every remaining failure is an accepted risk or an open question that blocks only later phases. Then the [Build loop](../build-loop/README.md) starts.
+
+## What it expects in a project
+
+Paths are relative to the repo root.
+
+```
+dev-context/                         sources and debriefs, reference only
+planning-docs/Product.md
+planning-docs/Architecture.md
+planning-docs/Decisions.md
+planning-docs/future.md
+planning-docs/<work>/Requirements.md
+planning-docs/<work>/Implementation-plan.md
+planning-docs/archive/<work>/        shipped work
+CLAUDE.md, REVIEW.md, DESIGN.md      repo root
+```
+
+`<work>` is `mvp`, a feature name or a sprint name. The skills create these files. An existing product is recognised by `planning-docs/Product.md`.
+
+Product docs last for the life of the product and are rewritten in place. Work docs cover one MVP, feature or sprint, and move to the archive when the work ships.
+
+| Doc | Level | Holds | Line budget |
+|---|---|---|---|
+| `CLAUDE.md` | Product | Commands, conventions and gotchas the code doesn't show, and a map of these docs | 100 |
+| `REVIEW.md` | Product | Review-only rules: check the diff against `Requirements.md` and the test policy, report what affects correctness, skip style | 50 |
+| `Product.md` | Product | Purpose, users, vision in the client's words, goals with success signals, non-goals, glossary | 100 |
+| `Architecture.md` | Product | Stack and why, system map, data model, agent design, constraints, what the design must leave room for | 200 |
+| `DESIGN.md` | Product | The visual contract for UI work: direction, tokens, the UI kit and how to use it | 150 |
+| `Decisions.md` | Product | Dated one-paragraph decisions, each with its reason. The only doc that grows | None |
+| `future.md` | Product | Parked and upcoming work, five lines an item | 100 |
+| `Requirements.md` | Work | Journeys with their surfaces and flow, then numbered requirements with a why and a verify tag, non-goals, open questions | 200 |
+| `Implementation-plan.md` | Work | Status for handoff, Phase 0 (what a human must do), then phases as vertical slices that name their requirements | 200 |
+
+The rules behind the table:
+
+- Focused docs with broad direction beat huge docs that are overly specific.
+- The repo is the only shared memory. Whatever the next engineer needs goes in these docs.
+- Rewrite, don't append. A doc at its budget gets shorter before it gets a new line.
+- Write down only what the code can't say: reasons, constraints, intent, and what isn't built yet.
+- Plans record decisions, not code. The how is worked out during the phase.
+
+Every requirement carries exactly one verify tag: `test` (an automated test in CI, only where failure is costly or silent), `eval` (LLM behavior, scored on real examples before a release) or `check` (verified once in the running app, with the evidence in the pull request). `check` is the default.
+
+The full outlines, examples and rules are in [`doc-standards.md`](skills/grill-me-write-docs/doc-standards.md). That file is what the skills load, so it is the one to trust if this README and it ever differ.
+
+Two more things the workflow needs:
+
+- **Plan mode off.** `grill-me-write-docs` writes files as it goes.
+- **A git repository.** The docs are committed when planning finishes.
+
+## The default stack
+
+For a new product, `grill-me-write-docs` proposes a stack from [`default-stack.md`](skills/grill-me-write-docs/default-stack.md), names each default the project should depart from, and settles every layer with the engineer. The choices and their reasons go in `Architecture.md`.
+
+The defaults are the author's house stack: Next.js on Vercel, Supabase or Neon, shadcn/ui or HeroUI Pro, Playwright. They are a starting point, not a requirement. To plan with a different house stack, fork this repo and edit `default-stack.md`.
+
+## What it uses from Claude Code
+
+- `/deep-research` or a subagent, when a decision needs outside facts such as a library, an API or a regulation.
+- The AskUserQuestion tool, when the answer is a choice between named options.
+- A subagent, for the cold read in `grill-my-docs`.
+
+In an agent without these, the skills still work: they ask in plain text and research inline. For the cold read, use a second fresh session.
+
+## Files in this plugin
+
+```
+skills/grill-me-write-docs/SKILL.md
+skills/grill-me-write-docs/doc-standards.md   layout, outline and line budget of every doc
+skills/grill-me-write-docs/default-stack.md   the house stack defaults
+skills/grill-my-docs/SKILL.md
+skills/grill-my-docs/doc-standards.md         an identical copy, so the skill works when installed alone
+```
+
+## Install
+
+```bash
+claude plugin marketplace add maycoth/matt-aycoth-skills
+claude plugin install planning@matt-aycoth-skills --scope project
+```
+
+Or the skills alone, for any agent:
+
+```bash
+npx skills add maycoth/matt-aycoth-skills --skill grill-me-write-docs --skill grill-my-docs
+```
+
+See the [top-level README](../../README.md) for team setup and the difference between the two paths.
+
+## Next
+
+The [Build loop](../build-loop/README.md) builds the plan one phase at a time.
