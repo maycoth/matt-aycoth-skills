@@ -41,7 +41,7 @@ Do not use it to write requirements, features or plans. A debrief records and se
 ```
 dev-context/
   2026-12-12-call-kickoff.md            the source, unchanged, speaker names kept
-  2026-12-12-call-kickoff.debrief.md    the debrief, under 80 lines
+  2026-12-12-call-kickoff.debrief.md    the debrief, about 800 words at most
 ```
 
 A debrief has up to five sections, and leaves out any that would be empty:

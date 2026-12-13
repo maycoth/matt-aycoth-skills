@@ -212,7 +212,7 @@ planning-docs/archive/<work>/        shipped work
 CLAUDE.md, REVIEW.md, DESIGN.md      repo root
 ```
 
-- Every planning doc has a line budget. A doc at its budget gets shorter before it gets a new line.
+- Most planning docs have a word budget. A doc at its budget gets shorter before it gets a new sentence.
 - Every requirement carries one verify tag: `test`, `eval` or `check`. Automated tests exist only where a tag or a past bug calls for one.
 - Each build phase runs in a fresh session and ends in one pull request that a human merges.
 - The project is a git repository with a remote, a way to open pull requests, and CI.

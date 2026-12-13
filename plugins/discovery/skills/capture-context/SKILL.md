@@ -65,4 +65,4 @@ One entry for each ask, and every ask carries a quote. Leave out a section that 
 - A debrief records and separates. It never proposes requirements, features or plans.
 - Nothing is given as the client's view without a quote. Inferences are marked as inferred.
 - Contradictions are listed, never resolved.
-- Keep a debrief under 80 lines. A longer one is restating the transcript.
+- Keep a debrief to about 800 words. A longer one is restating the transcript.

@@ -16,7 +16,7 @@ Work: `planning-docs/$work` at the repo root. Phase: $phase. If either is missin
 ## 1. Before writing code
 
 - Read `CLAUDE.md`, the plan's Status and this phase, and the requirements this phase delivers. Read Architecture.md and DESIGN.md where the phase touches them, and use the stack skills Architecture.md names.
-- Read [doc-standards.md](doc-standards.md) for the verify tags, the line budgets and where a lesson goes.
+- Read [doc-standards.md](doc-standards.md) for the verify tags, the word budgets and where a lesson goes.
 - Check the Phase 0 items this phase needs. If one is unticked, stop and list what the human must do. Never work around a missing key, account or client answer.
 - If a requirement is ambiguous or rests on an open question, stop and ask.
 - Work on a branch for this phase.
@@ -46,7 +46,7 @@ Then run lint, typecheck and the full test suite. Go on only when all pass.
 ## 5. Record
 
 - Tick the phase and update Status in Implementation-plan.md: current phase, done, next, known issues.
-- Fix every line in Product.md, Architecture.md, DESIGN.md or CLAUDE.md that this phase made untrue. Rewrite in place and stay inside the line budgets.
+- Fix every line in Product.md, Architecture.md, DESIGN.md or CLAUDE.md that this phase made untrue. Rewrite in place and stay inside the word budgets.
 - For anything that went wrong or surprised you, follow "Where a lesson goes" in doc-standards.md. Most phases record nothing.
 
 ## 6. Pull request and review

@@ -56,7 +56,7 @@ Run it in a new session, not the one that wrote the docs. A reviewer who watched
 
 1. **Cold read.** A subagent that has seen only the docs says what it would build in Phase 1 and what it had to guess. Every wrong answer and every guess is a finding.
 2. **Reason from the problem.** For each goal in `Product.md`, would the plan as written deliver it, and would something simpler?
-3. **Checks.** Every requirement traces to a goal and carries one verify tag. Every phase names the requirements it delivers. Open client questions block only the last phases. Nothing contradicts a debrief. Every doc is inside its line budget.
+3. **Checks.** Every requirement traces to a goal and carries one verify tag. Every phase names the requirements it delivers. Open client questions block only the last phases. Nothing contradicts a debrief. Every doc that has a word budget is inside it.
 4. **Grill.** Findings come in order of impact, with no overall verdict. The skill never changes a doc on its own. It asks you about each finding, you decide, and it writes your decision into the doc. A finding you choose to leave is recorded as an accepted risk.
 
 The docs are ready when every remaining failure is an accepted risk or an open question that blocks only later phases. Then the [Build loop](../build-loop/README.md) starts.
@@ -81,23 +81,23 @@ CLAUDE.md, REVIEW.md, DESIGN.md      repo root
 
 Product docs last for the life of the product and are rewritten in place. Work docs cover one MVP, feature or sprint, and move to the archive when the work ships.
 
-| Doc | Level | Holds | Line budget |
+| Doc | Level | Holds | Word budget |
 |---|---|---|---|
-| `CLAUDE.md` | Product | Commands, conventions and gotchas the code doesn't show, and a map of these docs | 100 |
-| `REVIEW.md` | Product | Review-only rules: check the diff against `Requirements.md` and the test policy, report what affects correctness, skip style | 50 |
-| `Product.md` | Product | Purpose, users, vision in the client's words, goals with success signals, non-goals, glossary | 100 |
-| `Architecture.md` | Product | Stack and why, system map, data model, agent design, constraints, what the design must leave room for | 200 |
-| `DESIGN.md` | Product | The visual contract for UI work: direction, tokens, the UI kit and how to use it | 150 |
-| `Decisions.md` | Product | Dated one-paragraph decisions, each with its reason. The only doc that grows | None |
-| `future.md` | Product | Parked and upcoming work, five lines an item | 100 |
-| `Requirements.md` | Work | Journeys with their surfaces and flow, then numbered requirements with a why and a verify tag, non-goals, open questions | 200 |
-| `Implementation-plan.md` | Work | Status for handoff, Phase 0 (what a human must do), then phases as vertical slices that name their requirements | 200 |
+| `CLAUDE.md` | Product | Commands, conventions and gotchas the code doesn't show, and a map of these docs | 1,500 |
+| `REVIEW.md` | Product | Review-only rules: check the diff against `Requirements.md` and the test policy, report what affects correctness, skip style | 500 |
+| `Product.md` | Product | Purpose, users, vision in the client's words, goals with success signals, non-goals, glossary | 1,000 |
+| `Architecture.md` | Product | Stack and why, system map, data model, agent design, constraints, what the design must leave room for | 2,000 |
+| `DESIGN.md` | Product | The visual contract for UI work: direction, tokens, the UI kit and how to use it | None |
+| `Decisions.md` | Product | Dated one-paragraph decisions, each with its reason. Appended to, never rewritten | None, read on demand |
+| `future.md` | Product | Parked and upcoming work, about 60 words an item | 1,000 |
+| `Requirements.md` | Work | Journeys with their surfaces and flow, then numbered requirements with a why and a verify tag, non-goals, open questions | 2,000 |
+| `Implementation-plan.md` | Work | Status for handoff, Phase 0 (what a human must do), then phases as vertical slices that name their requirements | None, but Status stays short |
 
 The rules behind the table:
 
 - Focused docs with broad direction beat huge docs that are overly specific.
 - The repo is the only shared memory. Whatever the next engineer needs goes in these docs.
-- Rewrite, don't append. A doc at its budget gets shorter before it gets a new line.
+- Rewrite, don't append. A doc at its budget gets shorter before it gets a new sentence. A budget counts every word in the file, the way `wc -w` does.
 - Write down only what the code can't say: reasons, constraints, intent, and what isn't built yet.
 - Plans record decisions, not code. The how is worked out during the phase.
 
@@ -128,7 +128,7 @@ In an agent without these, the skills still work: they ask in plain text and res
 
 ```
 skills/grill-me-write-docs/SKILL.md
-skills/grill-me-write-docs/doc-standards.md   layout, outline and line budget of every doc
+skills/grill-me-write-docs/doc-standards.md   layout and outline of every doc, and the word budgets
 skills/grill-me-write-docs/default-stack.md   the house stack defaults
 skills/grill-my-docs/SKILL.md
 skills/grill-my-docs/doc-standards.md         an identical copy, so the skill works when installed alone

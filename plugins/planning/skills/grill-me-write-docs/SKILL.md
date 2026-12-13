@@ -13,7 +13,7 @@ Interview the engineer until each planning doc can be written, then write it wit
 
 Work to plan: $ARGUMENTS. If that is empty, ask what is being planned and agree a short folder name for it.
 
-Read [doc-standards.md](doc-standards.md) before anything else. It defines every doc: where it lives, its outline, its line budget and the verify tags. Paths below are relative to the repo root.
+Read [doc-standards.md](doc-standards.md) before anything else. It defines every doc: where it lives, its outline, its word budget and the verify tags. Paths below are relative to the repo root.
 
 This skill writes files, so it cannot run in plan mode. If plan mode is on, ask the engineer to turn it off.
 
@@ -44,7 +44,7 @@ Skip this step for a bug or a small tweak, and go to step 3.
 1. Ask what you need to know to draft it.
 2. Propose its outline from doc-standards.md and adjust it with the engineer.
 3. Take one section at a time. Ask what that section needs, then write it into the file. Write each section as soon as it is settled, and never hold a finished section in the conversation.
-4. When the doc is complete, check it against its outline and line budget, summarize it in five lines, and ask what is wrong.
+4. When the doc is complete, check it against its outline and its word budget if it has one, summarize it in five lines, and ask what is wrong.
 
 ## How to grill
 
@@ -77,7 +77,7 @@ When a decision needs outside facts, such as a library, an API or a regulation, 
 
 ## Finish
 
-- Park what did not make it in `future.md`, five lines an item.
+- Park what did not make it in `future.md`, about 60 words an item.
 - Commit the planning docs.
 - Give the engineer the open client questions as one message they can send.
 - Tell the engineer to run the grill-my-docs skill in a fresh session before any build.

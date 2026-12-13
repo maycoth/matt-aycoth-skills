@@ -1,6 +1,6 @@
 # Doc standards
 
-The layout, outline and line budget of every planning doc, the verify tags, and where a lesson goes. Loaded by grill-me-write-docs, grill-my-docs and build-phase.
+The layout and outline of every planning doc, the word budgets, the verify tags, and where a lesson goes. Loaded by grill-me-write-docs, grill-my-docs and build-phase.
 
 Contents: Rules for every doc, Where docs live, Product docs, Work docs, Repo files, Verify tags, Where a lesson goes.
 
@@ -8,11 +8,11 @@ Contents: Rules for every doc, Where docs live, Product docs, Work docs, Repo fi
 
 - Focused docs with broad direction beat huge docs that are overly specific.
 - The repo is the only shared memory. Whatever the next engineer needs goes in these docs, not in Claude's memory.
-- Rewrite, don't append. A doc at its line budget gets shorter before it gets a new line.
+- Rewrite, don't append. A doc at its word budget gets shorter before it gets a new sentence.
 - Write down only what the code can't say: reasons, constraints, intent, and what isn't built yet.
 - Use plain words. A client should be able to follow Product.md.
 - Never invent a fact about the client or the product. An unknown is an open question.
-- A line budget counts every line in the file.
+- A word budget counts every word in the file, the way `wc -w` does.
 
 ## Where docs live
 
@@ -34,7 +34,7 @@ Paths are relative to the repo root.
 
 Kept for the life of the product and rewritten in place.
 
-### Product.md (100 lines)
+### Product.md (1,000 words)
 
 1. Purpose: the problem or opportunity, who has it, and what it costs them today.
 2. Users: each kind of user and what they are trying to get done.
@@ -47,7 +47,7 @@ Example goal:
 
     G2 Dispatchers assign a job in under a minute. Signal: median time from job created to job assigned.
 
-### Architecture.md (200 lines)
+### Architecture.md (2,000 words)
 
 1. Stack: each layer, the choice and the reason.
 2. System map: surfaces, services and outside systems, one line each.
@@ -58,7 +58,7 @@ Example goal:
 
 After the first release, cut whatever the code already shows.
 
-### DESIGN.md (150 lines)
+### DESIGN.md (no budget)
 
 1. Direction: three sentences on how the product should feel and why.
 2. Tokens: color, type, spacing, radius and motion values.
@@ -75,9 +75,9 @@ Newest first. Only choices that are hard to reverse and had a real alternative.
     Why: the client needs Cloudflare storage and its own sign-in, so Supabase auth and storage would go unused.
     Rules out: Supabase row-level security helpers.
 
-### future.md (100 lines)
+### future.md (1,000 words)
 
-Three sections: Next, Later, Dropped. Five lines an item at most. Groomed at every sprint planning. A dropped item keeps one line saying why.
+Three sections: Next, Later, Dropped. About 60 words an item. Groomed at every sprint planning. A dropped item keeps one line saying why.
 
     ### Technician mobile view
     Why: G3, fewer calls to dispatch.
@@ -88,7 +88,7 @@ Three sections: Next, Later, Dropped. Five lines an item at most. Groomed at eve
 
 One folder for each MVP, feature or sprint. Moved to the archive when the work ships.
 
-### Requirements.md (200 lines)
+### Requirements.md (2,000 words)
 
 Starts with Scope in one paragraph, then Non-goals. Then one section for each journey:
 
@@ -113,7 +113,7 @@ Rules:
 - Each is one sentence in the form "When, While or If <condition>, the system <response>", with its why and one verify tag.
 - Work with no interface uses a scenario in place of a journey: a trigger, then what must be true afterwards.
 
-### Implementation-plan.md (200 lines)
+### Implementation-plan.md (no budget)
 
     # Plan: <work>
 
@@ -137,10 +137,11 @@ Rules:
 - The riskiest phase comes first. Phases waiting on a client answer come last.
 - Every requirement appears in exactly one phase.
 - Phases hold decisions, not code.
+- Status stays short, because every build session reads it first.
 
 ## Repo files
 
-### CLAUDE.md (100 lines)
+### CLAUDE.md (1,500 words)
 
 1. Commands: install, run, test one file, lint, typecheck.
 2. Conventions the code doesn't show.
@@ -149,7 +150,7 @@ Rules:
 
 No progress notes and no history.
 
-### REVIEW.md (50 lines)
+### REVIEW.md (500 words)
 
 Starts as:
 

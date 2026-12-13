@@ -42,7 +42,7 @@ Run all of them. Each failure is a finding.
 - Blockers: every open question names what it blocks, blocked phases come last, and every Phase 0 item names the phase it unblocks.
 - Sources: nothing contradicts a debrief, and disagreements between client stakeholders are listed, not settled silently.
 - Consistency: terms match the glossary, and no doc contradicts another.
-- Size: every doc is inside its line budget, and no phase contains code.
+- Size: every doc that has a word budget is inside it, and no phase contains code.
 - Architecture: every stack choice has a reason, every agent has a job, tools, limits and approval points, and the data model covers every journey.
 
 ## 4. Grill
