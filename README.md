@@ -119,13 +119,19 @@ Until step 2 is done, the **Errors** tab in `/plugin` shows the plugin as enable
 
 ### Updates
 
-Each plugin carries a version, and Claude Code fetches a new copy when that version changes. To pick up a release:
+Each plugin carries a version, and Claude Code fetches a new copy when that version changes. To pick up a release, in a session:
 
 ```
 /plugin marketplace update matt-aycoth-skills
 ```
 
-Or turn on auto-update for the marketplace in `/plugin`, under **Marketplaces**. It is off by default for marketplaces that Anthropic does not run.
+Or one plugin from your shell:
+
+```bash
+claude plugin update planning@matt-aycoth-skills
+```
+
+You can also turn on auto-update for the marketplace in `/plugin`, under **Marketplaces**. It is off by default for marketplaces that Anthropic does not run.
 
 ## Install with the skills CLI
 
@@ -166,7 +172,7 @@ What the skills expect from the agent that runs them:
 | `grill-my-docs` | Subagents, for the cold read | Run the cold read in a second fresh session |
 | `build-phase` | Git, a way to open pull requests, `/code-review` and a subagent for the review | Review the diff against the requirements in a second fresh session |
 
-The skills were written for Claude Code. They use its argument placeholders, such as `$ARGUMENTS`, and three of them set `disable-model-invocation` so that only a person starts them. Another agent may show the placeholder as plain text and may ignore that setting. Each skill asks for what it is missing, so it still runs.
+The skills were written for Claude Code. They use its argument placeholders, such as `$ARGUMENTS`, and three of them set `disable-model-invocation` so that only a person starts them. Another agent may show the placeholder as plain text and may ignore that setting. Most of the skills say what to do when an argument is missing, so they should still run, but they have not been tested outside Claude Code.
 
 ## Which path to use
 
@@ -179,7 +185,7 @@ The skills were written for Claude Code. They use its argument placeholders, suc
 
 Two things to know before you choose:
 
-- **Cloud sessions do not add marketplaces from a repo's settings.** A plugin enabled in `.claude/settings.json` loads on each person's machine, but a cloud session of Claude Code skips it. Cloud sessions do load skills committed under `.claude/skills/`, which is what the skills CLI writes. The other route is to add the plugin to your claude.ai account. See the Cloud session tab of [Install a plugin](https://code.claude.com/docs/en/plugins/install#install-a-plugin).
+- **Cloud sessions do not add marketplaces from a repo's settings.** A plugin enabled in `.claude/settings.json` loads on each person's machine, but an Anthropic-hosted cloud session never registers the marketplace, so the plugin does not load there. Cloud sessions do load skills committed under `.claude/skills/`, which is what the skills CLI writes. The other route is to add the plugin to your claude.ai account. See the Cloud session tab of [Install a plugin](https://code.claude.com/docs/en/plugins/install#install-a-plugin).
 - **Pick one path for each repo.** With both installed, every skill shows up twice, once as `/build-phase` and once as `/build-loop:build-phase`.
 
 ## What the workflows expect in a project
@@ -229,6 +235,7 @@ plugins/
 scripts/
   check.sh                             validates manifests, skills and the shared file
   sync-doc-standards.sh                copies doc-standards.md to the skills that carry it
+.github/workflows/check.yml            runs scripts/check.sh on every pull request
 ```
 
 The skills CLI finds the skills through `.claude-plugin/marketplace.json`, so there is one copy of each skill and both install paths read it.

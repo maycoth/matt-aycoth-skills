@@ -25,7 +25,7 @@ Do not use it for a bug or a small tweak with no plan. Use plan mode, fix it, an
    /build-loop:build-phase mvp 2
    ```
 
-   Installed with the skills CLI, the command is `/build-phase`. Asking in plain words works too, such as "build phase 2 of the mvp plan". With no arguments, the skill reads the plan's Status and takes the next phase.
+   Installed with the skills CLI, the command is `/build-phase`. Asking in plain words works too, such as "build phase 2 of the mvp plan". With no arguments, the skill reads the plan's Status and takes the next phase, or asks when more than one work folder is active.
 3. **Before writing code**, the skill reads `CLAUDE.md`, the plan's Status, this phase and the requirements it delivers. If a Phase 0 item this phase needs is unticked, it stops and lists what the human must do. If a requirement is ambiguous or rests on an open question, it stops and asks.
 4. **Implement.** One slice that works end to end, on a branch for this phase, following the plan's decisions. Anything else it notices goes under Known issues in the plan's Status.
 5. **Test only what the tags call for.** See the test policy below.
@@ -80,8 +80,10 @@ skills/build-phase/doc-standards.md   a copy of the planning doc standards, so t
 
 ## Install
 
+Run both commands in the root of the project that should get the workflow. They write to `.claude/settings.json`, which you commit:
+
 ```bash
-claude plugin marketplace add maycoth/matt-aycoth-skills
+claude plugin marketplace add maycoth/matt-aycoth-skills --scope project
 claude plugin install build-loop@matt-aycoth-skills --scope project
 ```
 

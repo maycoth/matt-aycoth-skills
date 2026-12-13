@@ -60,8 +60,10 @@ Each workflow's README has the details: [Discovery](../discovery/README.md#what-
 
 ## Install
 
+Run both commands in the root of the project that should get the workflows. They write to `.claude/settings.json`, which you commit:
+
 ```bash
-claude plugin marketplace add maycoth/matt-aycoth-skills
+claude plugin marketplace add maycoth/matt-aycoth-skills --scope project
 claude plugin install product-lifecycle@matt-aycoth-skills --scope project
 ```
 

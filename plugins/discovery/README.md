@@ -72,8 +72,10 @@ Both connectors are optional. When one is missing, the skill says which and asks
 
 ## Install
 
+Run both commands in the root of the project that should get the workflow. They write to `.claude/settings.json`, which you commit:
+
 ```bash
-claude plugin marketplace add maycoth/matt-aycoth-skills
+claude plugin marketplace add maycoth/matt-aycoth-skills --scope project
 claude plugin install discovery@matt-aycoth-skills --scope project
 ```
 

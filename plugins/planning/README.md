@@ -136,8 +136,10 @@ skills/grill-my-docs/doc-standards.md         an identical copy, so the skill wo
 
 ## Install
 
+Run both commands in the root of the project that should get the workflow. They write to `.claude/settings.json`, which you commit:
+
 ```bash
-claude plugin marketplace add maycoth/matt-aycoth-skills
+claude plugin marketplace add maycoth/matt-aycoth-skills --scope project
 claude plugin install planning@matt-aycoth-skills --scope project
 ```
 
