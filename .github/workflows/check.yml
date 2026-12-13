@@ -1,0 +1,29 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Full history, so check.sh can compare plugin versions with the base.
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install the Claude Code CLI
+        run: npm install --global @anthropic-ai/claude-code
+      - name: Validate manifests, skills and shared files
+        run: scripts/check.sh
+        env:
+          # On a pull request, compare versions with the branch it targets.
+          # On a push to main, compare with the commit before the push.
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}

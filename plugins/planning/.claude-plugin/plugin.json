@@ -1,0 +1,13 @@
+{
+  "name": "planning",
+  "version": "0.1.0",
+  "description": "Planning workflow. Interviews the engineer and writes the planning docs for a product, feature or sprint, then grills those docs before any build starts. Skills: grill-me-write-docs and grill-my-docs.",
+  "author": {
+    "name": "Matt Aycoth",
+    "url": "https://github.com/maycoth"
+  },
+  "homepage": "https://github.com/maycoth/matt-aycoth-skills/tree/main/plugins/planning",
+  "repository": "https://github.com/maycoth/matt-aycoth-skills",
+  "license": "MIT",
+  "keywords": ["planning", "requirements", "architecture", "docs", "review"]
+}

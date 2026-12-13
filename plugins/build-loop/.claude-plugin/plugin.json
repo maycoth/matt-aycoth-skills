@@ -1,0 +1,13 @@
+{
+  "name": "build-loop",
+  "version": "0.1.0",
+  "description": "Build loop workflow. Builds one phase of an implementation plan from start to pull request and verifies each requirement by its tag. One skill: build-phase.",
+  "author": {
+    "name": "Matt Aycoth",
+    "url": "https://github.com/maycoth"
+  },
+  "homepage": "https://github.com/maycoth/matt-aycoth-skills/tree/main/plugins/build-loop",
+  "repository": "https://github.com/maycoth/matt-aycoth-skills",
+  "license": "MIT",
+  "keywords": ["build", "implementation-plan", "pull-request", "verification"]
+}
