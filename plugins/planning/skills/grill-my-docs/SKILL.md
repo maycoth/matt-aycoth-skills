@@ -35,7 +35,7 @@ Read every planning doc and every debrief in `dev-context/`. For each goal in Pr
 
 Run all of them. Each failure is a finding.
 
-- Trace: every requirement names a goal, and every goal has a requirement or sits in future.md.
+- Trace: every requirement names a goal, and every goal has a requirement, is already met by shipped work, or sits in future.md.
 - Problems, not solutions: no requirement restates a client's proposed solution without the problem behind it.
 - Tags: every requirement has one verify tag, `test` appears only where the standards allow it, and LLM behavior is tagged `eval`.
 - Plan: every requirement is in exactly one phase, every phase says how it is verified, and every phase is a slice that can be shown working.

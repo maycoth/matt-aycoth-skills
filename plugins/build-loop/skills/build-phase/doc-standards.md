@@ -101,7 +101,7 @@ Starts with Scope in one paragraph, then Non-goals. Then one section for each jo
     3. The job moves to Assigned and the technician is notified.
     Requirements:
     - R1 [test] When a dispatcher assigns a job, the system records the technician and the time. Why: G2, and billing reads this record.
-    - R2 [test] If the technician is off shift, the system refuses the assignment. Why: the client was fined for off-shift dispatch.
+    - R2 [test] If the technician is off shift, the system refuses the assignment. Why: G2, and the client was fined for off-shift dispatch.
     - R3 [check] While jobs are loading, the board shows a placeholder list. Why: G2.
 
 Ends with Open questions:

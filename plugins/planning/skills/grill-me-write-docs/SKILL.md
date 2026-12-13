@@ -25,6 +25,8 @@ This skill writes files, so it cannot run in plan mode. If plan mode is on, ask 
 
 ## 2. Existing product: reconcile first
 
+Skip this step for a bug or a small tweak, and go to step 3.
+
 - List every line in the product docs that the code no longer matches, and fix each one with the engineer.
 - Move the folders of shipped work to `planning-docs/archive/`.
 - Offer the Next items in `future.md` as candidates for this work.

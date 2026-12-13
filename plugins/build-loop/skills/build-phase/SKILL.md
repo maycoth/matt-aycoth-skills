@@ -11,7 +11,7 @@ arguments: [work, phase]
 
 Build one phase and leave a pull request a human can merge with confidence.
 
-Work: `planning-docs/$work` at the repo root. Phase: $phase. If either is missing, read the plan's Status and take the next phase, or ask when more than one work folder is active.
+Work: `planning-docs/$work` at the repo root. Phase: $phase. If either is missing, read the plan's Status and take its current phase, or ask when more than one work folder is active.
 
 ## 1. Before writing code
 
@@ -45,7 +45,7 @@ Then run lint, typecheck and the full test suite. Go on only when all pass.
 
 ## 5. Record
 
-- Tick the phase and update Status in Implementation-plan.md: done, next, known issues.
+- Tick the phase and update Status in Implementation-plan.md: current phase, done, next, known issues.
 - Fix every line in Product.md, Architecture.md, DESIGN.md or CLAUDE.md that this phase made untrue. Rewrite in place and stay inside the line budgets.
 - For anything that went wrong or surprised you, follow "Where a lesson goes" in doc-standards.md. Most phases record nothing.
 

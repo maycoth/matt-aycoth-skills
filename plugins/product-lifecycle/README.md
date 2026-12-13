@@ -79,4 +79,10 @@ See the [top-level README](../../README.md) for team setup and the difference be
 
 ## Uninstalling
 
-Uninstalling `product-lifecycle` leaves the three workflow plugins in place. Remove them one by one, or run `claude plugin prune --scope project` to remove dependencies that nothing needs any more. Without `--scope project`, prune looks at user scope and leaves the project's plugins in place.
+Uninstalling `product-lifecycle` leaves the three workflow plugins in place. Run `claude plugin prune --scope project` to remove the ones the bundle installed for you. Without `--scope project`, prune looks at user scope and leaves the project's plugins in place.
+
+Prune only removes plugins that were installed automatically as dependencies. A workflow you installed yourself, for example `planning` before you added the bundle, stays until you remove it by name:
+
+```bash
+claude plugin uninstall planning@matt-aycoth-skills --scope project
+```
