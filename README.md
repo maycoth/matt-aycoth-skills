@@ -107,10 +107,14 @@ For one workflow, keep only its line under `enabledPlugins`.
 What each teammate does after pulling:
 
 1. Start Claude Code in the repo and accept the workspace trust dialog. Claude Code registers the marketplace only in a folder the person has trusted.
-2. Run the install once in that clone. Committing `enabledPlugins` turns a plugin on, but it does not download it:
+2. Run the install once in that clone, for the plugin the project enables. Committing `enabledPlugins` turns a plugin on, but it does not download it:
 
    ```bash
+   # a project that enables the bundle
    claude plugin install product-lifecycle@matt-aycoth-skills --scope project
+
+   # a project that enables one workflow
+   claude plugin install planning@matt-aycoth-skills --scope project
    ```
 
 3. Start a new session, or run `/reload-plugins` in an open one.
@@ -147,11 +151,15 @@ npx skills add maycoth/matt-aycoth-skills --list
 # one skill, for one agent
 npx skills add maycoth/matt-aycoth-skills --skill build-phase --agent claude-code
 
-# all four, for Claude Code, with no prompts
-npx skills add maycoth/matt-aycoth-skills --skill '*' --agent claude-code --yes
+# all four, for Claude Code, as plain copies, with no prompts
+npx skills add maycoth/matt-aycoth-skills --skill '*' --agent claude-code --copy --yes
 ```
 
-It installs into the current project by default: `.claude/skills/` for Claude Code, and the matching folder for other agents. Add `--global` to install for your user instead. The CLI records what it installed in `skills-lock.json`. Commit that file with the skill folders so the whole team runs the same copy, and run `npx skills update` to pull a newer one.
+It installs into the current project by default. Add `--global` to install for your user instead.
+
+Depending on the agents and the install method you choose, the CLI either copies the skill folders into each agent's folder, such as `.claude/skills/`, or keeps one copy in `.agents/skills/` and puts symlinks in each agent's folder. Pass `--copy` to always get plain copies.
+
+The CLI records what it installed in `skills-lock.json`. Commit that file with everything else the CLI wrote, including `.agents/skills/` when it exists, so the whole team runs the same copy. A committed symlink without its target is a broken skill in a fresh clone. Run `npx skills update` to pull a newer copy.
 
 The skills then run under their plain names: `/capture-context`, `/grill-me-write-docs`, `/grill-my-docs` and `/build-phase`.
 

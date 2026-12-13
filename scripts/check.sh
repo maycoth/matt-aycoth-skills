@@ -8,7 +8,8 @@
 #   5. A plugin whose files changed since the base ref has a new version.
 #
 # Needs git, node 22.20 or later, and the claude CLI. Set BASE_REF to compare
-# versions against something other than origin/main.
+# versions against something other than origin/main. A BASE_REF that does not
+# resolve fails the run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -89,6 +90,9 @@ if git rev-parse --verify --quiet "$base^{commit}" >/dev/null; then
       fail "$plugin_dir changed since $base but $manifest has the same version"
     fi
   done
+elif [ -n "$(printf %s "${BASE_REF:-}" | tr -d 0)" ]; then
+  # BASE_REF was given and is not the all-zero SHA that CI sends for a new branch.
+  fail "base ref '$BASE_REF' does not resolve, so plugin versions were not compared"
 else
   echo "skip: no base ref '$base' to compare versions against"
 fi
