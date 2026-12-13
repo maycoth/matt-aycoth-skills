@@ -11,7 +11,7 @@ arguments: [work, phase]
 
 Build one phase and leave a pull request a human can merge with confidence.
 
-Work: `planning-docs/$work` at the repo root. Phase: $phase. If either is missing, read the plan's Status and take its current phase, or ask when more than one work folder is active.
+Work: `planning-docs/$work` at the repo root. Phase: $phase. If the work is missing, use the one active work folder, or ask when more than one is active. If the phase is missing, read the plan's Status and take its current phase.
 
 ## 1. Before writing code
 
