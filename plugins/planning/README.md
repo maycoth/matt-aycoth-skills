@@ -58,7 +58,8 @@ Run it in a new session, not the one that wrote the docs. A reviewer who watched
 2. **Reason from the problem.** For each goal in `Product.md`, would the plan as written deliver it, and would something simpler?
 3. **Checks.** Every requirement traces to a goal and carries one verify tag. Every phase names the requirements it delivers. Open client questions block only the last phases. Nothing contradicts a debrief.
 4. **Grill.** Findings come in order of impact, with no overall verdict. The skill never changes a doc on its own. It asks you about each finding, you decide, and it writes your decision into the doc. Nothing else is cut to make room, even when that takes a doc over its word budget. A finding you choose to leave is recorded as an accepted risk.
-5. **Settle size.** Word budgets are settled once, after the grill. For each doc that ended over its budget you pick one: cut the lines the skill proposes, move the detail or split the work, or raise that doc's budget with a reason.
+5. **Settle size.** Word budgets are settled after the grill, not during it. For each doc that ended over its budget you pick one: cut the lines the skill proposes, move the detail or split the work, or raise that doc's budget with a reason. The skill counts again after each change and asks again while any doc is still over.
+6. **Close.** Every check runs again, because an edit made along the way can break one that passed. A new failure goes back to the grill.
 
 The docs are ready when every doc is inside its budget and every remaining failure is an accepted risk or an open question that blocks only later phases. Then the [Build loop](../build-loop/README.md) starts.
 

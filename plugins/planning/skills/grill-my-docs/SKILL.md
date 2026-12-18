@@ -58,15 +58,17 @@ When a finding needs outside facts, use a subagent or `/deep-research` and bring
 
 ## 5. Settle size
 
-The grill adds words, so size is settled once, here, and never by trimming along the way. Count every doc that has a word budget with `wc -w`. For each one over its budget, give the engineer the count and the budget, and ask which of these they want, with your recommendation:
+The grill adds words, so size is settled here, after it, and never by trimming along the way. Count every doc that has a word budget with `wc -w`. For each one over its budget, give the engineer the count and the budget, and ask which of these they want, with your recommendation:
 
 - Cut. Propose the exact lines to remove or merge, starting with what the code or another doc already says. Change the doc only when the engineer agrees to them.
 - Move or split. Move detail to where it has room: a phase's Decisions in the plan, or Decisions.md. If the work is too big for one folder, split it: whole journeys and their phases go to a new work folder and keep their requirement numbers.
-- Raise. The work needs the room. Write the new budget and its reason on the first line under the doc's title, as doc-standards.md shows.
+- Raise. The work needs the room. Write the new budget and its reason on the first line under the doc's title, as doc-standards.md shows. That line is counted too, so set the budget above the doc's new count.
+
+Count again after each change. A doc is settled when its count is inside its budget. If it is still over, or the change pushed another doc over, ask again.
 
 ## 6. Close
 
-Run the failed checks again, and every check on a doc that step 5 changed. Then report:
+Run every check again, because an edit in step 4 or 5 can break a check that passed. Take any new failure back to step 4. Then report:
 
 - the checks that pass now
 - the accepted risks
