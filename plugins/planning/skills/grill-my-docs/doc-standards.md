@@ -8,11 +8,14 @@ Contents: Rules for every doc, Where docs live, Product docs, Work docs, Repo fi
 
 - Focused docs with broad direction beat huge docs that are overly specific.
 - The repo is the only shared memory. Whatever the next engineer needs goes in these docs, not in Claude's memory.
-- Rewrite, don't append. A doc at its word budget gets shorter before it gets a new sentence.
+- Rewrite, don't append. A doc at its word budget gets shorter before it gets a new sentence. The grill-my-docs review is the one exception: it writes each decision in first and settles size once, at its close.
 - Write down only what the code can't say: reasons, constraints, intent, and what isn't built yet.
 - Use plain words. A client should be able to follow Product.md.
 - Never invent a fact about the client or the product. An unknown is an open question.
 - A word budget counts every word in the file, the way `wc -w` does.
+- Only the engineer raises a budget, and only in the grill-my-docs review. The new budget and its reason go on the first line under the doc's title, and replace the standard budget for that doc:
+
+      Budget: 3,000 words. Why: 14 journeys in one release.
 
 ## Where docs live
 
