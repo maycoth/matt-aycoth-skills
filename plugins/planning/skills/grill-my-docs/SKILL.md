@@ -68,7 +68,7 @@ Count again after each change. A doc is settled when its count is inside its bud
 
 ## 6. Close
 
-Run every check again, because an edit in step 4 or 5 can break a check that passed. If one fails that passed before, take it back to step 4 and go through step 5 again before closing. Then report:
+Run every check again, because an edit in step 4 or 5 can break a check that passed. Any failure the engineer has not already decided on is a new finding: take it back to step 4, then go through step 5 again. When none is left, report:
 
 - the checks that pass now
 - the accepted risks
