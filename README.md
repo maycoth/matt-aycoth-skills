@@ -1,6 +1,6 @@
-# Product development workflows for Claude Code
+# Product development workflows for Claude Code and Codex
 
-Four skills, and the three workflows they support, for taking a client product from the first call to ongoing sprints with Claude Code.
+Four skills in three workflows take a client product from the first call to ongoing sprints.
 
 The workflows are opinionated. They keep client context, planning docs and build evidence in the repo, because the repo is the only memory a whole team shares. Each skill starts at a moment when a person starts something: a call just ended, planning begins, the docs need a hard look, a phase is ready to build.
 
@@ -30,16 +30,11 @@ flowchart LR
 | [Discovery](plugins/discovery/README.md) | `discovery` | `capture-context` | Each client source and its debrief, in `dev-context/` |
 | [Planning](plugins/planning/README.md) | `planning` | `grill-me-write-docs`, then `grill-my-docs` | Planning docs in `planning-docs/`, checked before any build |
 | [Build loop](plugins/build-loop/README.md) | `build-loop` | `build-phase` | One pull request per phase, with code, docs and evidence |
-| [All three](plugins/product-lifecycle/README.md) | `product-lifecycle` | None of its own | Installs the three plugins above in one step |
+| [All three](plugins/product-lifecycle/README.md) | `product-lifecycle` | None of its own | Installs the three plugins above in one step in Claude Code |
 
 Each workflow's README says when to use it, the order its skills run in, and what it expects in a project. [Product lifecycle](plugins/product-lifecycle/README.md) covers the whole path, and how a sprint on a live product differs from a new build.
 
-The repo installs in two ways:
-
-1. **As a Claude Code plugin marketplace.** Install a workflow at project scope and it is on for everyone who works in that repo.
-2. **With the `skills` CLI from [skills.sh](https://skills.sh).** It copies the skill folders into a project for Claude Code or any other agent that reads `SKILL.md` folders.
-
-Every plugin here holds skills only. There are no hooks, agents, commands or MCP servers, so the two paths install the same skill text. [Which path to use](#which-path-to-use) covers the differences.
+Install [Claude Code plugins](#install-as-claude-code-plugins), [Codex CLI plugins](#install-as-codex-cli-plugins) or [standalone skills](#install-with-the-skills-cli). All paths deliver the same skill folders. [Which path to use](#which-path-to-use) covers the differences.
 
 ## Install as Claude Code plugins
 
@@ -137,6 +132,19 @@ claude plugin update planning@matt-aycoth-skills
 
 You can also turn on auto-update for the marketplace in `/plugin`, under **Marketplaces**. It is off by default for marketplaces that Anthropic does not run.
 
+## Install as Codex CLI plugins
+
+Add the marketplace once and install the workflows you need.
+
+```bash
+codex plugin marketplace add maycoth/matt-aycoth-skills
+codex plugin add discovery@matt-aycoth-skills
+codex plugin add planning@matt-aycoth-skills
+codex plugin add build-loop@matt-aycoth-skills
+```
+
+Start a new session and use `/skills` or type `$` to select a skill such as `planning:grill-my-docs`. Codex CLI 0.147.0 reads this marketplace but installs `product-lifecycle` without its dependencies. That bundle contains no skills. Installing the three workflow plugins gives you all four skills.
+
 ## Install with the skills CLI
 
 The [`skills` CLI](https://github.com/vercel-labs/skills) installs skill folders for Claude Code, Codex, Cursor and many other agents. It needs Node.js 22.20 or later.
@@ -153,15 +161,18 @@ npx skills add maycoth/matt-aycoth-skills --skill build-phase --agent claude-cod
 
 # all four, for Claude Code, as plain copies, with no prompts
 npx skills add maycoth/matt-aycoth-skills --skill '*' --agent claude-code --copy --yes
+
+# all four, for Codex, as plain copies in .agents/skills/
+npx skills add maycoth/matt-aycoth-skills --skill '*' --agent codex --copy --yes
 ```
 
 It installs into the current project by default. Add `--global` to install for your user instead.
 
 Depending on the agents and the install method you choose, the CLI either copies the skill folders into each agent's folder, such as `.claude/skills/`, or keeps one copy in `.agents/skills/` and puts symlinks in each agent's folder. Pass `--copy` to always get plain copies.
 
-The CLI records what it installed in `skills-lock.json`. Commit that file with everything else the CLI wrote, including `.agents/skills/` when it exists, so the whole team runs the same copy. A committed symlink without its target is a broken skill in a fresh clone. Run `npx skills update` to pull a newer copy.
+The CLI records what it installed in `skills-lock.json`. Commit that file with everything else the CLI wrote, including `.agents/skills/` when it exists, so the whole team runs the same copy. A committed symlink without its target is a broken skill in a fresh clone.
 
-The skills then run under their plain names: `/capture-context`, `/grill-me-write-docs`, `/grill-my-docs` and `/build-phase`.
+Standalone skills use their plain names. For example, run `/grill-my-docs mvp` in Claude Code or `$grill-my-docs mvp` in Codex CLI. To update committed copies, run `npx skills update` and commit the changed files and lockfile. Plugin updates leave those copies alone.
 
 ### What this path carries
 
@@ -176,11 +187,11 @@ What the skills expect from the agent that runs them:
 | Skill | Needs | Without it |
 |---|---|---|
 | `capture-context` | A Circleback connector for meeting transcripts and Composio for email | Pass the transcript or thread as a file |
-| `grill-me-write-docs` | Nothing beyond the skill folder. Uses AskUserQuestion, subagents and `/deep-research` where they exist | Asks in plain text and researches inline |
-| `grill-my-docs` | Subagents, for the cold read | Run the cold read in a second fresh session |
-| `build-phase` | Git, a way to open pull requests, `/code-review` and a subagent for the review | Review the diff against the requirements in a second fresh session |
+| `grill-me-write-docs` | Git. Uses AskUserQuestion, subagents and `/deep-research` where they exist | Asks in plain text and researches inline |
+| `grill-my-docs` | Independent reader for the cold read and for checking a substantial rewrite | Use a separate fresh session for each independent read |
+| `build-phase` | Git, a way to open pull requests and an independent reader | Review bugs directly if `/code-review` is missing. Use a second fresh session for the independent requirements review. |
 
-The skills were written for Claude Code. They use its argument placeholders, such as `$ARGUMENTS`, and three of them set `disable-model-invocation` so that only a person starts them. Another agent may show the placeholder as plain text and may ignore that setting. Most of the skills say what to do when an argument is missing, so they should still run, but they have not been tested outside Claude Code.
+Discovery and both planning skills require explicit invocation. They set [`disable-model-invocation` in Claude Code](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill) and [`policy.allow_implicit_invocation: false` in Codex](https://learn.chatgpt.com/docs/build-skills) via `agents/openai.yaml`. Both agents can select `build-phase` when you ask to build a phase. Each skill reads its inputs from the request or command arguments.
 
 ## Which path to use
 
@@ -188,13 +199,14 @@ The skills were written for Claude Code. They use its argument placeholders, suc
 |---|---|
 | A team on Claude Code in the terminal, the desktop app or an IDE | The plugins, at project scope |
 | Claude Code cloud sessions and project threads | The skills CLI, with the skills committed to the repo's `.claude/skills/` |
-| Another agent, such as Codex or Cursor | The skills CLI |
+| Codex CLI | The three workflow plugins, or the skills CLI for a copy pinned to the project |
+| Codex IDE extension or another agent such as Cursor | The skills CLI |
 | Trying one skill | The skills CLI with `--skill` |
 
 Two things to know before you choose:
 
 - **Cloud sessions do not add marketplaces from a repo's settings.** A plugin enabled in `.claude/settings.json` loads on each person's machine, but an Anthropic-hosted cloud session never registers the marketplace, so the plugin does not load there. Cloud sessions do load skills committed under `.claude/skills/`, which is what the skills CLI writes. The other route is to add the plugin to your claude.ai account. See the Cloud session tab of [Install a plugin](https://code.claude.com/docs/en/plugins/install#install-a-plugin).
-- **Pick one path for each repo.** With both installed, every skill shows up twice, once as `/build-phase` and once as `/build-loop:build-phase`.
+- **Pick one path per agent in a repo.** Installing a skill both ways can make it appear twice, for example as `/build-phase` and `/build-loop:build-phase` in Claude Code.
 
 ## What the workflows expect in a project
 
@@ -209,9 +221,10 @@ planning-docs/future.md
 planning-docs/<work>/Requirements.md
 planning-docs/<work>/Implementation-plan.md
 planning-docs/archive/<work>/        shipped work
-CLAUDE.md, REVIEW.md, DESIGN.md      repo root
+CLAUDE.md or AGENTS.md, REVIEW.md, DESIGN.md      repo root
 ```
 
+- Plans settle behavior, constraints, dependencies and verification. When two implementations meet the same commitments, the builder chooses.
 - Most planning docs have a word budget. A doc at its budget gets shorter before it gets a new sentence. Only the `grill-my-docs` review adds first, and only the engineer raises a budget.
 - Every requirement carries one verify tag: `test`, `eval` or `check`. Automated tests exist only where a tag or a past bug calls for one.
 - Each build phase runs in a fresh session and ends in one pull request that a human merges.
@@ -223,6 +236,7 @@ The details are in each workflow's README. The full standard that the skills loa
 
 ```
 .claude-plugin/marketplace.json        the marketplace: four plugin entries
+evals/grill-my-docs.md                 synthetic cases for both agents
 plugins/
   discovery/
     .claude-plugin/plugin.json
@@ -231,8 +245,8 @@ plugins/
   planning/
     .claude-plugin/plugin.json
     README.md                          the Planning workflow
-    skills/grill-me-write-docs/        SKILL.md, doc-standards.md, default-stack.md
-    skills/grill-my-docs/              SKILL.md, doc-standards.md
+    skills/grill-me-write-docs/        includes doc-standards.md and default-stack.md
+    skills/grill-my-docs/              includes doc-standards.md
   build-loop/
     .claude-plugin/plugin.json
     README.md                          the Build loop workflow
@@ -253,7 +267,7 @@ The skills CLI finds the skills through `.claude-plugin/marketplace.json`, so th
 - **`doc-standards.md` lives in three skill folders.** The copy in `plugins/planning/skills/grill-me-write-docs/` is the source. After editing it, run `scripts/sync-doc-standards.sh` to update the other two.
 - **Bump the version when a plugin changes.** Each `plugin.json` pins a `version`, and people who installed the plugin get a new copy only when it changes. A change to `doc-standards.md` touches both `planning` and `build-loop`.
 - **Run `scripts/check.sh` before pushing.** It checks that the three copies match, that the marketplace and every plugin pass `claude plugin validate --strict`, that the skills CLI finds all four skills, and that a changed plugin has a new version. CI runs the same script on every pull request.
-- **Try a change before releasing it.** `claude --plugin-dir ./plugins` loads every plugin from your checkout for one session.
+- **Try a change before releasing it.** `claude --plugin-dir ./plugins` loads every plugin from your checkout for one session. Run the [review scenarios](evals/grill-my-docs.md) in both agents when you change planning behavior. CI checks packaging, while these scenarios check judgment.
 
 ## Credits
 

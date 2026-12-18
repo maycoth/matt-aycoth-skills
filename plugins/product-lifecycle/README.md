@@ -2,6 +2,8 @@
 
 Installs all three workflows in one step. This plugin holds no skills of its own. It depends on `discovery`, `planning` and `build-loop`, and Claude Code installs those with it.
 
+In [Codex CLI](../../README.md#install-as-codex-cli-plugins), install the three workflow plugins individually. CLI 0.147.0 installs this bundle without its dependencies.
+
 | | |
 |---|---|
 | Plugin | `product-lifecycle` |
@@ -22,7 +24,7 @@ Install a single workflow plugin instead when a repo needs only one stage, such 
 | 1 | [Discovery](../discovery/README.md) | `capture-context` | A person, the same day as the call | Source and debrief in `dev-context/` |
 | 2 | [Planning](../planning/README.md) | `grill-me-write-docs` | A person | Planning docs in `planning-docs/` |
 | 3 | Planning | `grill-my-docs` | A person, in a fresh session | Docs checked, risks accepted, open questions listed |
-| 4 | [Build loop](../build-loop/README.md) | `build-phase`, once per phase | A person or Claude, in a fresh session | One pull request per phase |
+| 4 | [Build loop](../build-loop/README.md) | `build-phase`, once per phase | A person or the agent, in a fresh session | One pull request per phase |
 
 Step 3 is the gate. No phase is built until the docs pass it. Step 4 repeats until the plan's last phase merges. Then the next sprint starts again at step 1.
 
@@ -31,8 +33,8 @@ Step 3 is the gate. No phase is built until the docs pass it. Step 4 repeats unt
 1. Debrief each client call the same day, and file the emails and documents that arrive.
 2. Plan the product: `Product.md`, then `Architecture.md` with the stack chosen from the default stack, then `DESIGN.md` if it has a UI.
 3. Plan the MVP: `Requirements.md`, then `Implementation-plan.md`.
-4. Send the client the open questions. Planning continues around them.
-5. Grill the docs in a fresh session.
+4. Grill the docs in a fresh session. Check the draft client questions against the sources.
+5. Send the verified questions to the client. Work continues around the phases they block.
 6. Build the plan one phase at a time. A human clears each phase's Phase 0 items, reviews the pull request and merges.
 
 ## Continuous development of an existing product
@@ -52,8 +54,7 @@ Everything the three workflows expect. In short:
 
 - A private git repository with a remote, a way to open pull requests, and CI.
 - `dev-context/` for client sources and debriefs, and `planning-docs/` for the planning docs. The skills create both.
-- `CLAUDE.md`, `REVIEW.md` and `DESIGN.md` at the repo root. Planning seeds them.
-- Only `CLAUDE.md` loads in every session. Each skill reads the other docs it needs.
+- Project instructions in `CLAUDE.md` or `AGENTS.md`, plus `REVIEW.md` and, for UI work, `DESIGN.md` at the repo root. Each skill reads the docs it needs.
 - The repo as the only shared memory. Claude's auto memory stays on one machine, so whatever the next engineer needs goes in the docs.
 
 Each workflow's README has the details: [Discovery](../discovery/README.md#what-it-expects-in-a-project), [Planning](../planning/README.md#what-it-expects-in-a-project) and [Build loop](../build-loop/README.md#what-it-expects-in-a-project).
@@ -75,7 +76,7 @@ With the skills CLI there is no bundle to install. Take all four skills instead:
 npx skills add maycoth/matt-aycoth-skills --skill '*'
 ```
 
-See the [top-level README](../../README.md) for team setup and the difference between the two paths.
+See the [top-level README](../../README.md) for [Codex CLI installation](../../README.md#install-as-codex-cli-plugins), standalone skill names and team setup.
 
 ## Uninstalling
 

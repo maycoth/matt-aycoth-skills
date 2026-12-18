@@ -2,20 +2,28 @@
 
 The layout and outline of every planning doc, the word budgets, the verify tags, and where a lesson goes. Loaded by grill-me-write-docs, grill-my-docs and build-phase.
 
-Contents: Rules for every doc, Where docs live, Product docs, Work docs, Repo files, Verify tags, Where a lesson goes.
+Contents: Rules for every doc, What belongs in a plan, Where docs live, Product docs, Work docs, Repo files, Verify tags, Where a lesson goes.
 
 ## Rules for every doc
 
 - Focused docs with broad direction beat huge docs that are overly specific.
-- The repo is the only shared memory. Whatever the next engineer needs goes in these docs, not in Claude's memory.
+- The repo is the only shared memory. Write for a builder starting a fresh session.
 - Rewrite, don't append. A doc at its word budget gets shorter before it gets a new sentence. The grill-my-docs review is the one exception: it writes each decision in first and settles size once, at its close.
 - Write down only what the code can't say: reasons, constraints, intent, and what isn't built yet.
 - Use plain words. A client should be able to follow Product.md.
-- Never invent a fact about the client or the product. An unknown is an open question.
+- Keep facts, decisions and assumptions distinct. An example or a working assumption cannot establish a product rule.
 - A word budget counts every word in the file, the way `wc -w` does.
 - Only the engineer raises a budget, and only in the grill-my-docs review. The new budget and its reason go on the first line under the doc's title, and replace the standard budget for that doc:
 
       Budget: 3,000 words. Why: 14 journeys in one release.
+
+## What belongs in a plan
+
+Record the behavior users can count on, the constraints it must satisfy, choices that are costly to reverse, dependencies and how to verify the result.
+
+If two builders can choose different implementations and both meet those commitments, leave the choice to the builder. Keep it out of the plan, the decision log and the list of questions.
+
+Look up facts. Record an open question only when the answer could change a commitment. Name who can answer it and which requirement and phase it blocks. Label any safe working assumption and where it applies.
 
 ## Where docs live
 
@@ -29,7 +37,7 @@ Paths are relative to the repo root.
     planning-docs/<work>/Requirements.md
     planning-docs/<work>/Implementation-plan.md
     planning-docs/archive/<work>/        shipped work
-    CLAUDE.md, REVIEW.md, DESIGN.md      repo root
+    CLAUDE.md or AGENTS.md, REVIEW.md, DESIGN.md      repo root
 
 `<work>` is `mvp`, a feature name or a sprint name. One work folder holds one Requirements.md and one plan.
 
@@ -109,7 +117,7 @@ Starts with Scope in one paragraph, then Non-goals. Then one section for each jo
 
 Ends with Open questions:
 
-    - Q1 (client) Can a technician decline a job? Blocks: R7, Phase 3. Assumed until answered: no.
+    - Q1 (client) Can a technician decline a job? Blocks: R7, Phase 3. Assumed for the prototype only: no.
 
 Rules:
 - Requirements are numbered R1, R2 and so on, and are never renumbered.
@@ -132,19 +140,21 @@ Rules:
     ## Phase 1: Dispatcher assigns a job
     Delivers: R1, R2, R3
     Needs: P0-1
-    Decisions: assignment is one server action; shift hours come from the roster table.
+    Decisions: the live roster determines eligibility at the moment of assignment.
     Done when: the R1 and R2 tests pass and R3 is shown in the browser.
 
 Rules:
 - Each phase is a vertical slice that can be shown working, sized for one session and one pull request.
 - The riskiest phase comes first. Phases waiting on a client answer come last.
 - Every requirement appears in exactly one phase.
-- Phases hold decisions, not code.
+- A phase's Decisions bind the builder. Include only agreed constraints that matter to that phase. Omit the line when there are none. Leave code out of the plan.
 - Status stays short, because every build session reads it first.
 
 ## Repo files
 
-### CLAUDE.md (1,500 words)
+### Project instructions (1,500 words)
+
+Use the repo's existing CLAUDE.md or AGENTS.md. If it has both, follow its convention for shared guidance and keep each rule in one place. For a new repo use AGENTS.md for Codex or mixed teams and CLAUDE.md for Claude-only teams.
 
 1. Commands: install, run, test one file, lint, typecheck.
 2. Conventions the code doesn't show.
@@ -178,7 +188,7 @@ When unsure between test and check, ask what breaks, for whom, and whether anyon
 The cheapest place that prevents a repeat, in this order:
 
 1. A test or lint rule.
-2. A path-scoped rule in `.claude/rules/`.
-3. One line in CLAUDE.md, only if nearly every task needs it.
+2. A path-scoped rule using the project's conventions.
+3. One line in the project instructions, only if nearly every task needs it.
 
-A choice with a reason goes in Decisions.md. If none of these fits, record nothing.
+Only log a choice in Decisions.md if it was hard to reverse and had a real alternative. If none of these fits, record nothing.
