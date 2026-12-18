@@ -6,7 +6,7 @@ Builds one phase of an implementation plan from start to pull request. The loop 
 |---|---|
 | Plugin | `build-loop` |
 | Skill | [`build-phase`](skills/build-phase/SKILL.md) |
-| Started by | A person, or Claude when asked to build a phase. That lets a cloud thread start it. |
+| Started by | A person, or the agent when asked to build a phase |
 | Leaves behind | One pull request per phase, with the code, the tests, the doc changes and the evidence together |
 
 ## When to use it
@@ -26,12 +26,12 @@ Do not use it for a bug or a small tweak with no plan. Use plan mode, fix it, an
    ```
 
    Installed with the skills CLI, the command is `/build-phase`. Asking in plain words works too, such as "build phase 2 of the mvp plan". With no arguments, the skill reads the plan's Status and takes its current phase, or asks when more than one work folder is active.
-3. **Before writing code**, the skill reads `CLAUDE.md`, the plan's Status, this phase and the requirements it delivers. If a Phase 0 item this phase needs is unticked, it stops and lists what the human must do. If a requirement is ambiguous or rests on an open question, it stops and asks.
-4. **Implement.** One slice that works end to end, on a branch for this phase, following the plan's decisions. Anything else it notices goes under Known issues in the plan's Status.
+3. **Before writing code**, the skill reads the project instructions, Status, this phase, its requirements and related questions. It checks facts, stops for missing setup and asks about unresolved decisions affecting this phase. Later blockers can wait.
+4. **Implement.** Build one slice end to end on a branch. The builder chooses how to meet the agreed behavior, constraints and verification. A conflict between an example and a requirement needs clarification. Unrelated issues go under Known issues in Status.
 5. **Test only what the tags call for.** See the test policy below.
 6. **Verify each requirement and keep the evidence.** Then lint, typecheck and the full test suite must pass.
 7. **Record.** Tick the phase, update the plan's Status, and fix every line in a product doc that this phase made untrue.
-8. **Pull request and review.** One pull request, with each requirement and its evidence in the description. The skill runs `/code-review`, then starts a subagent that has not seen the session to check the diff against the phase's requirements. It fixes what affects correctness and skips style.
+8. **Pull request and review.** One pull request, with each requirement and its evidence in the description. Review the branch for bugs, then have an independent reader check the diff against the phase's requirements. Fix what affects correctness and skip style.
 9. **CI passes, a human merges, and the next phase starts.** The skill never merges.
 
 ## Test policy
@@ -53,7 +53,7 @@ The important things have tests and the unimportant things don't. Every requirem
 ## What it expects in a project
 
 - **A reviewed plan.** `planning-docs/<work>/Implementation-plan.md` and `Requirements.md` in the format that [`doc-standards.md`](skills/build-phase/doc-standards.md) defines: a Status block, Phase 0 items tagged with the phase they unblock, and phases that name the requirements they deliver. The [Planning](../planning/README.md) workflow writes them. A plan written by hand to the same standard works too.
-- **`CLAUDE.md` with the project's commands**: install, run, test one file, lint and typecheck.
+- **Project instructions** in `CLAUDE.md` or `AGENTS.md` covering install, run, test one file, lint and typecheck.
 - **`REVIEW.md`** with the review rules. Planning seeds it.
 - **Git and a way to open pull requests**, such as the `gh` CLI or a GitHub connector.
 - **CI that runs the tests** on the pull request.
@@ -65,7 +65,7 @@ The important things have tests and the unimportant things don't. Every requirem
 - `/code-review` for the bug review. `/verify` is built in too.
 - A subagent for the review against the requirements. It must not have seen the build session.
 
-In an agent without these, review the diff against the phase's requirements in a second fresh session.
+Without `/code-review`, review the branch for bugs directly. If a subagent cannot start without inherited conversation history, use a separate fresh session for the requirements review.
 
 ## Why this plugin has no hooks
 
@@ -93,7 +93,7 @@ Or the skill alone, for any agent:
 npx skills add maycoth/matt-aycoth-skills --skill build-phase
 ```
 
-See the [top-level README](../../README.md) for team setup and the difference between the two paths.
+See the [top-level README](../../README.md) for [Codex CLI installation](../../README.md#install-as-codex-cli-plugins), standalone skill names and team setup.
 
 ## Next
 

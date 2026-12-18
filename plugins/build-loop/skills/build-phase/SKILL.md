@@ -2,29 +2,28 @@
 name: build-phase
 description: Builds one phase of an Implementation-plan.md in planning-docs from start to pull request. Implements the phase as one working slice, verifies each requirement by its verify tag, updates the docs and runs the review. Use when asked to build, implement, run or continue a phase of a plan, or to start the next phase. Not for bugs or small tweaks that have no plan, and it never merges the pull request.
 license: MIT
-compatibility: Written for Claude Code. Uses /code-review and a subagent for the review, and needs git and a way to open pull requests. Carries its own copy of doc-standards.md and expects planning docs in that layout.
+compatibility: Needs git, a way to open pull requests and an independent reviewer in a subagent or fresh session. Includes doc-standards.md and expects planning docs in that layout.
 argument-hint: "[work folder] [phase number]"
-arguments: [work, phase]
 ---
 
 # Build phase
 
 Build one phase and leave a pull request a human can merge with confidence.
 
-Work: `planning-docs/$work` at the repo root. Phase: $phase. If the work is missing, use the one active work folder, or ask when more than one is active. If the phase is missing, read the plan's Status and take its current phase.
+Take the work folder and phase from the request or command arguments, in that order. A phase alone (such as `2` or `1a`) still names the phase. If the folder is missing, use the only active folder under `planning-docs/` or ask. Only default to the current phase in Status when no phase was given.
 
 ## 1. Before writing code
 
-- Read `CLAUDE.md`, the plan's Status and this phase, and the requirements this phase delivers. Read Architecture.md and DESIGN.md where the phase touches them, and use the stack skills Architecture.md names.
+- Read the project's instructions (CLAUDE.md or AGENTS.md), the plan's Status, this phase, its requirements and any questions that block them. Read Architecture.md and DESIGN.md where the phase touches them, and use the stack skills Architecture.md names.
 - Read [doc-standards.md](doc-standards.md) for the verify tags, the word budgets and where a lesson goes.
 - Check the Phase 0 items this phase needs. If one is unticked, stop and list what the human must do. Never work around a missing key, account or client answer.
-- If a requirement is ambiguous or rests on an open question, stop and ask.
+- Resolve factual gaps from the repo and primary sources. Stop and ask if this phase would require inventing behavior, violating a constraint or relying on an unanswered question. A question blocking only a later phase can wait.
 - Work on a branch for this phase.
 
 ## 2. Implement
 
 - Build the phase as one slice that works end to end.
-- Follow the plan's decisions. The plan leaves the how to you. If a decision proves wrong, stop and say so.
+- Follow the agreed decisions. Choose the implementation yourself within those constraints. If a decision proves wrong or a verification example conflicts with a requirement, stop and explain the conflict.
 - Stay inside the phase. Add anything else you notice to Known issues in the plan's Status.
 
 ## 3. Test only what the tags call for
@@ -46,14 +45,14 @@ Then run lint, typecheck and the full test suite. Go on only when all pass.
 ## 5. Record
 
 - Tick the phase and update Status in Implementation-plan.md: current phase, done, next, known issues.
-- Fix every line in Product.md, Architecture.md, DESIGN.md or CLAUDE.md that this phase made untrue. Rewrite in place and stay inside the word budgets.
+- Fix every line in Product.md, Architecture.md, DESIGN.md or the project instructions that this phase made untrue. Rewrite in place and stay inside the word budgets.
 - For anything that went wrong or surprised you, follow "Where a lesson goes" in doc-standards.md. Most phases record nothing.
 
 ## 6. Pull request and review
 
 - Open one pull request with the code, tests and doc changes. In the description, list each requirement with its evidence, then anything deferred.
-- Run `/code-review` on the branch.
-- Start a subagent that has not seen this session. Have it check the diff against the phase's requirements: each one implemented, each `test` requirement tested, and no test without a requirement or a fixed bug behind it. It reports what affects correctness and skips style.
+- Run `/code-review` if available, or review the branch for bugs directly.
+- Start a fresh subagent without inherited conversation history. If unavailable, hand the review to a separate fresh session. Have it check the diff against REVIEW.md and the phase's requirements. Each must be implemented, each `test` requirement tested, and every test backed by a requirement or a fixed bug. Wait for its correctness findings. Skip style.
 - Fix what affects correctness. Do not add abstractions, or tests for cases that can't happen, because a reviewer asked.
 - Push the fixes and wait for CI to pass. Never merge. That is the human's call.
 

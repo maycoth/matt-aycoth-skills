@@ -2,7 +2,7 @@
 name: capture-context
 description: Files a client call transcript, email thread or document unchanged in the repo's dev-context folder and drafts a debrief beside it that keeps what the client said apart from what was inferred. Use right after a client call or discovery meeting, or when new client emails or documents arrive, before any planning starts. Records only, and never writes requirements, features or plans.
 license: MIT
-compatibility: Written for Claude Code. Fetching a meeting needs a Circleback connector and fetching email needs Composio. Without them, pass the material as file paths. Needs git to commit.
+compatibility: Fetching a meeting needs a Circleback connector and fetching email needs Composio. Without them, pass the material as file paths. Needs git to commit.
 argument-hint: "[meeting, email thread or file paths]"
 disable-model-invocation: true
 ---
@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 File new client material and draft a debrief of it while the meeting is fresh. Planning reads the debrief first, so it must keep what the client said apart from what anyone inferred.
 
-Source to capture: $ARGUMENTS
+Use the meeting, email thread or file paths named in the request or command arguments. If none were supplied, ask for the source.
 
 ## Steps
 

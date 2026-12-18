@@ -6,7 +6,7 @@ Turns a client call, an email thread or a document into a debrief in the repo wh
 |---|---|
 | Plugin | `discovery` |
 | Skill | [`capture-context`](skills/capture-context/SKILL.md) |
-| Started by | A person only. Claude never starts it on its own. |
+| Started by | A person starts the skill explicitly. |
 | Leaves behind | The source and its debrief, side by side in `dev-context/` |
 
 ## When to use it
@@ -57,7 +57,7 @@ A debrief has up to five sections, and leaves out any that would be empty:
 - A git repository. The skill commits what it files.
 - A `dev-context/` folder at the repo root. The skill creates it on first use.
 - File names of the form `YYYY-MM-DD-<call|email|doc>-<slug>.md`, dated by the meeting or the last email. The debrief takes the same name with `.debrief.md`.
-- `dev-context/` treated as reference only. The project's `CLAUDE.md` should say to read a debrief when a requirement is unclear and never to load the folder whole.
+- `dev-context/` treated as reference only. Project instructions in `CLAUDE.md` or `AGENTS.md` should say to read a debrief when a requirement is unclear and never to load the folder whole.
 - A private repository. Client transcripts and emails are committed as they are.
 
 ## Connectors
@@ -85,7 +85,7 @@ Or the skill alone, for any agent:
 npx skills add maycoth/matt-aycoth-skills --skill capture-context
 ```
 
-See the [top-level README](../../README.md) for team setup and the difference between the two paths.
+See the [top-level README](../../README.md) for [Codex CLI installation](../../README.md#install-as-codex-cli-plugins), standalone skill names and team setup.
 
 ## Next
 

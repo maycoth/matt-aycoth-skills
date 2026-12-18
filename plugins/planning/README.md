@@ -1,19 +1,19 @@
 # Planning
 
-Writes the planning docs for a product, feature or sprint by interviewing the engineer, then attacks those docs before any build starts.
+Interview the engineer to write the planning docs, then check whether a fresh builder can work from them.
 
 | | |
 |---|---|
 | Plugin | `planning` |
 | Skills | [`grill-me-write-docs`](skills/grill-me-write-docs/SKILL.md), then [`grill-my-docs`](skills/grill-my-docs/SKILL.md) |
-| Started by | A person only. Claude never starts either skill on its own. |
-| Leaves behind | Planning docs in `planning-docs/`, checked and ready to build from, and a list of open questions to send the client |
+| Started by | A person starts each skill explicitly. |
+| Leaves behind | Planning docs in `planning-docs/`, a readiness report and a draft of any open client questions |
 
 ## When to use it
 
 - A new product, once the first debriefs are in `dev-context/`.
 - A feature or a sprint on an existing product.
-- Before any build. No phase starts until `grill-my-docs` has run.
+- Before any build. Start the first phase once the docs pass review and setup is complete.
 
 Do not use it for a bug or a small tweak. Those need no planning docs. Use plan mode and fix it directly.
 
@@ -27,11 +27,11 @@ Do not use it for a bug or a small tweak. Those need no planning docs. Use plan 
 
 The argument is the work being planned: `mvp`, a feature name or a sprint name. It becomes the work folder under `planning-docs/`. Installed with the skills CLI, the command is `/grill-me-write-docs`.
 
-The skill reads every debrief, and on an existing product also `CLAUDE.md`, the product docs, `future.md` and the code the work will touch. On an existing product it first brings the product docs back in line with what shipped. Then it decides what to write:
+The skill reads every debrief, and on an existing product also the project instructions, the product docs, `future.md` and the code the work will touch. On an existing product it first brings the product docs back in line with what shipped. Then it decides what to write:
 
 | Situation | It writes, in this order |
 |---|---|
-| New product | `Product.md`, `Architecture.md`, `DESIGN.md` if there is a UI, then `Requirements.md` and `Implementation-plan.md` for the first piece of work. `CLAUDE.md` and `REVIEW.md` are seeded last. |
+| New product | `Product.md`, `Architecture.md`, `DESIGN.md` if there is a UI, then `Requirements.md` and `Implementation-plan.md` for the first piece of work. Project instructions and `REVIEW.md` are seeded last. |
 | Feature or sprint on an existing product | `Requirements.md` and `Implementation-plan.md` in a new work folder. A product doc changes only where this work makes it untrue. |
 | Bug or small tweak | Nothing. It says so and suggests plan mode. |
 
@@ -54,14 +54,14 @@ It finishes by parking what did not fit in `future.md`, committing the docs, and
 
 Run it in a new session, not the one that wrote the docs. A reviewer who watched the docs being written fills the gaps from memory. If the skill sees that its session wrote the docs, it stops and says so.
 
-1. **Cold read.** A subagent that has seen only the docs says what it would build in Phase 1 and what it had to guess. Every wrong answer and every guess is a finding.
-2. **Reason from the problem.** For each goal in `Product.md`, would the plan as written deliver it, and would something simpler?
-3. **Checks.** Every requirement traces to a goal and carries one verify tag. Every phase names the requirements it delivers. Open client questions block only the last phases. Nothing contradicts a debrief.
-4. **Grill.** Findings come in order of impact, with no overall verdict. The skill never changes a doc on its own. It asks you about each finding, you decide, and it writes your decision into the doc. Nothing else is cut to make room, even when that takes a doc over its word budget. A finding you choose to leave is recorded as an accepted risk.
-5. **Settle size.** Word budgets are settled after the grill, not during it. For each doc that ended over its budget you pick one: cut the lines the skill proposes, move the detail or split the work, or raise that doc's budget, to a number you agree to, with a reason. The skill counts again after each change and asks again while any doc is still over.
-6. **Close.** Every check runs again, because an edit made along the way can break one that passed. A new failure goes back to the grill, and size is settled again after it.
+1. **Cold read once.** An independent reader explains the first slice, how to verify it and what could go wrong. The reviewer investigates guesses, dropping anything already answered or safely left to the builder.
+2. **Reason from the problem.** For each goal in `Product.md`, would the plan deliver it? Would something simpler do?
+3. **Check the whole plan.** Eight checks cover goals, problems, verify tags, phases, blockers, sources, consistency and architecture. Examples and assumptions need the same scrutiny as requirements.
+4. **Grill.** The reviewer brings the highest-impact decision first, with evidence, a recommendation and an alternative where one exists. You decide one change at a time. One approval can cover several edits when they all follow from the same decision. Only explicitly accepted risks go into Status.
+5. **Settle size.** Nothing unrelated is cut to make room during the grill. For each document over budget, approve specific cuts, a move or split, or a higher budget with a reason. Recount after each change.
+6. **Verify and close.** The reviewer reruns the eight checks, recounts budgets and compares changes with the evidence and your decisions. After a substantial rewrite, a fresh reader checks only the effects of the edits. A new failure ends the review with a blocker and the correction needed.
 
-The docs are ready when every doc is inside its budget and every remaining failure is an accepted risk or an open question that blocks only later phases. Then the [Build loop](../build-loop/README.md) starts.
+Ready means a builder can deliver and verify the first slice after its named setup without inventing product behavior. The plan must be coherent, budgets met, and outstanding risks explicitly accepted. Open questions can block only later phases. The [Build loop](../build-loop/README.md) checks setup before coding.
 
 ## What it expects in a project
 
@@ -76,7 +76,7 @@ planning-docs/future.md
 planning-docs/<work>/Requirements.md
 planning-docs/<work>/Implementation-plan.md
 planning-docs/archive/<work>/        shipped work
-CLAUDE.md, REVIEW.md, DESIGN.md      repo root
+CLAUDE.md or AGENTS.md, REVIEW.md, DESIGN.md      repo root
 ```
 
 `<work>` is `mvp`, a feature name or a sprint name. The skills create these files. An existing product is recognised by `planning-docs/Product.md`.
@@ -85,7 +85,7 @@ Product docs last for the life of the product and are rewritten in place. Work d
 
 | Doc | Level | Holds | Word budget |
 |---|---|---|---|
-| `CLAUDE.md` | Product | Commands, conventions and gotchas the code doesn't show, and a map of these docs | 1,500 |
+| `CLAUDE.md` or `AGENTS.md` | Product | Commands, conventions and gotchas the code doesn't show, and a map of these docs | 1,500 |
 | `REVIEW.md` | Product | Review-only rules: check the diff against `Requirements.md` and the test policy, report what affects correctness, skip style | 500 |
 | `Product.md` | Product | Purpose, users, vision in the client's words, goals with success signals, non-goals, glossary | 1,000 |
 | `Architecture.md` | Product | Stack and why, system map, data model, agent design, constraints, what the design must leave room for | 2,000 |
@@ -102,7 +102,7 @@ The rules behind the table:
 - Rewrite, don't append. A doc at its budget gets shorter before it gets a new sentence. A budget counts every word in the file, the way `wc -w` does.
 - The `grill-my-docs` review is the one exception. It writes each decision in first and settles size at its close, and it is the only place a budget is raised. A raised budget and its reason sit on the first line under the doc's title and replace the number in the table for that doc.
 - Write down only what the code can't say: reasons, constraints, intent, and what isn't built yet.
-- Plans record decisions, not code. The how is worked out during the phase.
+- Keep decisions that bind the builder. Leave any choice between equally valid implementations to the build phase.
 
 Every requirement carries exactly one verify tag: `test` (an automated test in CI, only where failure is costly or silent), `eval` (LLM behavior, scored on real examples before a release) or `check` (verified once in the running app, with the evidence in the pull request). `check` is the default.
 
@@ -123,17 +123,19 @@ The defaults are the author's house stack: Next.js on Vercel, Supabase or Neon, 
 
 - `/deep-research` or a subagent, when a decision needs outside facts such as a library, an API or a regulation.
 - The AskUserQuestion tool, when the answer is a choice between named options.
-- A subagent, for the cold read in `grill-my-docs`.
+- A fresh subagent with no inherited conversation for each independent read in `grill-my-docs`.
 
-In an agent without these, the skills still work: they ask in plain text and research inline. For the cold read, use a second fresh session.
+Without those tools, ask in plain text, research directly and use a separate fresh session for each independent read.
 
 ## Files in this plugin
 
 ```
 skills/grill-me-write-docs/SKILL.md
+skills/grill-me-write-docs/agents/openai.yaml
 skills/grill-me-write-docs/doc-standards.md   layout and outline of every doc, and the word budgets
 skills/grill-me-write-docs/default-stack.md   the house stack defaults
 skills/grill-my-docs/SKILL.md
+skills/grill-my-docs/agents/openai.yaml
 skills/grill-my-docs/doc-standards.md         an identical copy, so the skill works when installed alone
 ```
 
@@ -152,7 +154,7 @@ Or the skills alone, for any agent:
 npx skills add maycoth/matt-aycoth-skills --skill grill-me-write-docs --skill grill-my-docs
 ```
 
-See the [top-level README](../../README.md) for team setup and the difference between the two paths.
+See the [top-level README](../../README.md) for [Codex CLI installation](../../README.md#install-as-codex-cli-plugins), standalone skill names and team setup.
 
 ## Next
 
