@@ -38,12 +38,13 @@ Run all of them. Each failure is a finding.
 - Trace: every requirement names a goal, and every goal has a requirement, is already met by shipped work, or sits in future.md.
 - Problems, not solutions: no requirement restates a client's proposed solution without the problem behind it.
 - Tags: every requirement has one verify tag, `test` appears only where the standards allow it, and LLM behavior is tagged `eval`.
-- Plan: every requirement is in exactly one phase, every phase says how it is verified, and every phase is a slice that can be shown working.
+- Plan: every requirement is in exactly one phase, every phase says how it is verified, every phase is a slice that can be shown working, and no phase contains code.
 - Blockers: every open question names what it blocks, blocked phases come last, and every Phase 0 item names the phase it unblocks.
 - Sources: nothing contradicts a debrief, and disagreements between client stakeholders are listed, not settled silently.
 - Consistency: terms match the glossary, and no doc contradicts another.
-- Size: every doc that has a word budget is inside it, and no phase contains code.
 - Architecture: every stack choice has a reason, every agent has a job, tools, limits and approval points, and the data model covers every journey.
+
+Word budgets are not checked here. Step 5 settles them, after the grill has added what the docs were missing.
 
 ## 4. Grill
 
@@ -51,16 +52,27 @@ List the findings in order of impact, meaning what would cause the most rework i
 
 1. State the finding and where it is.
 2. Ask the question it raises, with your recommended answer.
-3. When the engineer decides, update the doc and go to the next finding. If they choose to leave it, record it under Accepted risks in the plan's Status.
+3. When the engineer decides, write the decision into the doc in as few words as it needs, and go to the next finding. Cut nothing else to make room, even when that takes the doc over its word budget. If they choose to leave the finding, record it under Accepted risks in the plan's Status.
 
 When a finding needs outside facts, use a subagent or `/deep-research` and bring back only the conclusion.
 
-## 5. Close
+## 5. Settle size
 
-Run the failed checks again, then report:
+The grill adds words, so size is settled here, after it, and never by trimming along the way. Count every doc that has a word budget with `wc -w`. For each one over its budget, give the engineer the count and the budget, and ask which of these they want, with your recommendation:
+
+- Cut. Propose the exact lines to remove or merge, starting with what the code or another doc already says. Change the doc only when the engineer agrees to them.
+- Move or split. Move detail to where it has room: a phase's Decisions in the plan, or Decisions.md. If the work is too big for one folder, split it: whole journeys and their phases go to a new work folder and keep their requirement numbers.
+- Raise. The work needs the room. Propose a number above the doc's count with the budget line included, since that line is counted too. When the engineer agrees to a number, write it and its reason on the first line under the doc's title, as doc-standards.md shows.
+
+Count again after each change. A doc is settled when its count is inside its budget. If it is still over, or the change pushed another doc over, ask again.
+
+## 6. Close
+
+Run every check again, because an edit in step 4 or 5 can break a check that passed. Any failure the engineer has not already decided on is a new finding: take it back to step 4, then go through step 5 again. When none is left, report:
 
 - the checks that pass now
 - the accepted risks
+- the budgets raised, each with its new number and reason
 - the open client questions, as one message the engineer can send
 
-The docs are ready when every remaining failure is an accepted risk or an open question that blocks only later phases.
+The docs are ready when every doc is inside its budget and every remaining failure is an accepted risk or an open question that blocks only later phases.
