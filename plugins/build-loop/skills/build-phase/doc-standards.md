@@ -154,9 +154,9 @@ Rules:
 
 ### Project instructions (1,500 words)
 
-Use the repo's existing instruction file if every agent on the team loads it. For a new repo use `AGENTS.md` for Codex or mixed teams and `CLAUDE.md` for Claude-only teams.
+Keep the repo's existing setup if every agent on the team loads the same shared rules from one source. Otherwise use `CLAUDE.md` for Claude-only teams and `AGENTS.md` for Codex-only teams.
 
-When both files exist, keep shared rules in `AGENTS.md` and import them with `@AGENTS.md` on its own line in `CLAUDE.md`, above any Claude-specific instructions. Keep an equivalent setup if both agents already load the same source.
+For mixed teams, including new repos, keep shared rules in `AGENTS.md`. Create `CLAUDE.md` if needed and put `@AGENTS.md` on its own line above any Claude-specific instructions. This import also works with older Claude Code versions that skip `AGENTS.md` on its own.
 
 1. Commands: install, run, test one file, lint, typecheck.
 2. Conventions the code doesn't show.
