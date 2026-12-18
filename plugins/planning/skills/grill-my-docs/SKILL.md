@@ -62,13 +62,13 @@ The grill adds words, so size is settled here, after it, and never by trimming a
 
 - Cut. Propose the exact lines to remove or merge, starting with what the code or another doc already says. Change the doc only when the engineer agrees to them.
 - Move or split. Move detail to where it has room: a phase's Decisions in the plan, or Decisions.md. If the work is too big for one folder, split it: whole journeys and their phases go to a new work folder and keep their requirement numbers.
-- Raise. The work needs the room. Write the new budget and its reason on the first line under the doc's title, as doc-standards.md shows. That line is counted too, so set the budget above the doc's new count.
+- Raise. The work needs the room. Propose a number above the doc's count with the budget line included, since that line is counted too. When the engineer agrees to a number, write it and its reason on the first line under the doc's title, as doc-standards.md shows.
 
 Count again after each change. A doc is settled when its count is inside its budget. If it is still over, or the change pushed another doc over, ask again.
 
 ## 6. Close
 
-Run every check again, because an edit in step 4 or 5 can break a check that passed. Take any new failure back to step 4. Then report:
+Run every check again, because an edit in step 4 or 5 can break a check that passed. If one fails that passed before, take it back to step 4 and go through step 5 again before closing. Then report:
 
 - the checks that pass now
 - the accepted risks
