@@ -44,6 +44,9 @@ Source to capture: $ARGUMENTS
     ## Decisions
     - <what was decided> (<who decided>)
 
+    ## Facts
+    - <what the client told us that is neither, such as prices or opening hours. For a long list, say what it covers and leave the rest in the source.>
+
     ## Open questions
     - <question> (owner: client | us)
 
@@ -66,6 +69,6 @@ One entry for each ask, and every ask carries a quote. Leave out a section that 
 ## Rules
 
 - A debrief records and separates. It never proposes requirements, features or plans.
-- Nothing is given as the client's view without a quote. Inferences are marked as inferred.
+- Nothing outside Facts is given as the client's view without a quote. Inferences are marked as inferred.
 - Contradictions are listed, never resolved.
 - Keep a debrief to about 800 words. A longer one is restating the transcript.

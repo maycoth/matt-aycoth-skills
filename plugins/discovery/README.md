@@ -47,10 +47,11 @@ dev-context/
   2026-12-14-doc-rates.debrief.md
 ```
 
-A debrief has up to five sections, and leaves out any that would be empty:
+A debrief has up to six sections, and leaves out any that would be empty:
 
 - **Asks.** Each one is tagged as a problem, goal, proposed solution or constraint, and carries a quote. A proposed solution also names the problem behind it and one other way to solve it.
 - **Decisions.** What was decided, and who decided.
+- **Facts.** What the client told us that is neither, such as prices or opening hours, so planning knows it is there.
 - **Open questions.** Each with an owner, the client or us.
 - **Changed or contradicted.** What differs from an earlier debrief or another speaker, with both quotes. Contradictions are listed, never resolved.
 - **Not in the transcript.** The engineer's read of the meeting, in their words.
