@@ -102,12 +102,12 @@ Starts with Scope in one paragraph, then Non-goals. Then one section for each jo
     Surfaces: Jobs board, job drawer
     Flow:
     1. The dispatcher opens the board and sees unassigned jobs first. Empty state: "No open jobs".
-    2. The dispatcher opens a job and picks a technician from those on shift.
+    2. The dispatcher opens a job and picks a technician. One who is off shift is refused.
     3. The job moves to Assigned.
     Requirements:
     - R1 [test] When a dispatcher assigns a job, the system marks it Assigned and records the technician and the time. Why: G2, and billing reads this record.
     - R2 [test] If the technician is off shift, the system refuses the assignment. Why: G2, and the client was fined for off-shift dispatch.
-    - R3 [check] When the board opens, it lists unassigned jobs first, or says "No open jobs". Why: G2.
+    - R3 [check] When the board opens, it lists the open jobs, unassigned first, or says "No open jobs" if there are none. Why: G2.
     - R4 [test] When a technician declines a job, the system puts it back to unassigned. Why: G2.
 
 Ends with Open questions:
@@ -207,6 +207,6 @@ A choice with a reason goes in Decisions.md. If none of these fits, record nothi
 
 ## The doc check
 
-`check-docs.mjs`, beside this file, checks what a script can: that every goal, requirement, phase, Phase 0 item and open question has the parts shown above, that every number and link leads somewhere, and that every doc is inside its budget. It reads the labels and numbers in the forms the examples show, so keep to them.
+`check-docs.mjs`, beside this file, checks what a script can: that every goal, journey, requirement, phase, Phase 0 item and open question has the parts shown above, that every number and link leads somewhere, and that every doc is inside its budget. It reads the labels and numbers in the forms the examples show, so keep to them.
 
 It changes nothing and prints one line for each thing that fails. Look at the doc before acting on a line, because a script can misread. If a count at the end is too low, part of a doc is in a form it can't read, so fix that first. Without Node, check by hand against the rules at the top of the script.

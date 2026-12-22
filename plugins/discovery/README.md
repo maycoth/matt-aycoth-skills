@@ -34,7 +34,7 @@ Do not use it to write requirements, features or plans. A debrief records and se
    - Who decides, and did they sound convinced?
    - Which ask is bigger or smaller than it sounds?
    - What worried you?
-5. You correct the draft, and the skill commits the source and the debrief together and offers to push them or open a pull request. If Git ignores `dev-context/`, it leaves them uncommitted in the main checkout.
+5. You correct the draft, and the skill commits the source and the debrief together and offers to push them or open a pull request. If Git ignores `dev-context/`, it leaves them uncommitted in the main checkout. If Git ignores only an original, such as a PDF, it commits the rest and says where that file is.
 
 ## What it leaves behind
 

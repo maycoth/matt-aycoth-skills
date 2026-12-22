@@ -9,6 +9,7 @@
 //
 //   Goals         Each has a Signal, and is named by a requirement, shipped or
 //                 planned, or by an item in future.md that isn't dropped.
+//   Journeys      Each has a requirement, or no phase would build it.
 //   Requirements  Each has one verify tag, a Why that names a goal, and exactly
 //                 one phase that delivers it.
 //   Phases        Each has Delivers, Needs, Decisions and Done when, and needs
@@ -150,6 +151,22 @@ function readPhases(doc) {
   return all;
 }
 
+// A journey, or a scenario, runs to the next heading that isn't under it.
+function readJourneys(doc) {
+  const all = [];
+  let open = null;
+  doc.lines.forEach((line, i) => {
+    const [, marks, title] = line.match(/^(#+)\s+(.*)/) ?? [];
+    if (marks?.length <= open?.depth) open = null;
+    if (/^(journey|scenario)\b[^:]*:/i.test(title)) {
+      open = { id: title.trim(), line: i + 1, depth: marks.length };
+      all.push(open);
+    }
+    if (open) open.end = i + 1;
+  });
+  return all;
+}
+
 // The words after a label such as "Blocks:", up to the end of the sentence.
 function after(text, label) {
   return text.match(new RegExp(`\\b${label}:\\s*(.*?)\\s*(?:\\.(?=\\s|$)|$)`, "i"))?.[1] ?? "";
@@ -190,6 +207,7 @@ const requirementLabel = /\[\W*(test|eval|check)\b|\bWhy:/i;
 
 const goals = entries(product, "G", /\bSignal:/i, "\\s*(?:#+|-|\\d+[.)])\\s+|");
 const requirements = entries(spec, "R", requirementLabel);
+const journeys = readJourneys(spec);
 const otherRequirements = others.flatMap((doc) => entries(doc, "R", requirementLabel));
 const questions = entries(spec, "Q", /\bBlocks:/i);
 const items = entries(plan, "P0-", /\bUnblocks:/i).map((item) => ({
@@ -240,6 +258,13 @@ for (const goal of goals) {
     requirements.length &&
       !goalsNamed.has(goal.id) &&
       "no requirement, shipped or planned, and no item in future.md names it",
+  ]);
+}
+
+for (const journey of journeys) {
+  const inside = ({ line }) => line > journey.line && line <= journey.end;
+  failEntry(spec, journey, [
+    requirements.length && !requirements.some(inside) && "no requirement, so no phase builds it",
   ]);
 }
 
