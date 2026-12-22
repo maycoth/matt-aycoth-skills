@@ -30,7 +30,7 @@ Do not use it for a bug or a small tweak with no plan. Use plan mode, fix it, an
 4. **Implement.** One slice that works end to end, following the plan's decisions. Anything else it notices goes where the session that needs it will look: in the one or two phases it affects, in the plan's Status if it affects more, or in `future.md` if it affects none.
 5. **Test only what the tags call for.** See the test policy below.
 6. **Verify each requirement and keep the evidence.** Then lint, typecheck and the full test suite must pass.
-7. **Record.** Update the plan's Status, and fix every line in any doc that this phase, or a decision you made during it, made untrue. Then the doc check runs, and the skill fixes anything this phase broke.
+7. **Record.** Update the plan's Status, and fix every line in any doc that this phase, or a decision you made during it, made untrue. Then the doc check runs. The skill fixes what this phase broke and reports any other failure to you.
 8. **Pull request and review.** One pull request, with each requirement and its evidence in the description. The skill runs `/code-review`, then starts a subagent that has not seen the session to check the diff against the phase's requirements. It fixes what affects correctness and skips style.
 9. **CI passes, a human merges, and the next phase starts.** The skill never merges.
 
