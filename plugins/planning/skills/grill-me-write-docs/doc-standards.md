@@ -1,8 +1,8 @@
 # Doc standards
 
-The layout and outline of every planning doc, the word budgets, the verify tags, and where a lesson goes. Loaded by grill-me-write-docs, grill-my-docs and build-phase.
+The layout and outline of every planning doc, the word budgets, the verify tags, and where an issue or a lesson goes. Loaded by grill-me-write-docs, grill-my-docs and build-phase.
 
-Contents: Rules for every doc, Where docs live, Product docs, Work docs, Repo files, Verify tags, Where a lesson goes.
+Contents: Rules for every doc, Where docs live, Product docs, Work docs, Repo files, Verify tags, Where an issue goes, Where a lesson goes, The doc check.
 
 ## Rules for every doc
 
@@ -33,6 +33,8 @@ Paths are relative to the repo root.
 
 `<work>` is `mvp`, a feature name or a sprint name. One work folder holds one Requirements.md and one plan.
 
+If the repo holds several products, each has its own `planning-docs/<product>/`, laid out like `planning-docs/` above, with its DESIGN.md inside. Read `planning-docs/` in any path, here or in a skill, as that folder.
+
 ## Product docs
 
 Kept for the life of the product and rewritten in place.
@@ -52,14 +54,14 @@ Example goal:
 
 ### Architecture.md (2,000 words)
 
-1. Stack: each layer, the choice and the reason.
-2. System map: surfaces, services and outside systems, one line each.
+1. Stack: each layer, the choice, the reason, and the skill to use when building with it.
+2. System map: surfaces, services and outside systems, one line each, with the folder its code lives in, or the folder that calls it. If the repo holds several products, say what each may import from the others.
 3. Data model: entities and their relationships, named in the client's terms.
 4. Agent design, for each LLM agent: its job, its inputs, its tools, what it may do alone, where a human approves, and what it does when it fails.
 5. Constraints: the security, compliance, performance or cost limits that shape the design.
 6. Leaves room for: the future.md items that today's design must not rule out.
 
-After the first release, cut whatever the code already shows.
+After the first release, cut whatever the code already shows, but keep the system map. It tells a fresh session where to look.
 
 ### DESIGN.md (no budget)
 
@@ -106,14 +108,16 @@ Starts with Scope in one paragraph, then Non-goals. Then one section for each jo
     - R1 [test] When a dispatcher assigns a job, the system records the technician and the time. Why: G2, and billing reads this record.
     - R2 [test] If the technician is off shift, the system refuses the assignment. Why: G2, and the client was fined for off-shift dispatch.
     - R3 [check] While jobs are loading, the board shows a placeholder list. Why: G2.
+    - R4 [test] When a technician declines a job, the system puts it back to unassigned. Why: G2.
 
 Ends with Open questions:
 
-    - Q1 (client) Can a technician decline a job? Blocks: R7, Phase 3. Assumed until answered: no.
+    - Q1 (client) Can a technician decline a job? Blocks: R4, Phase 2. Assumed until answered: no.
 
 Rules:
-- Requirements are numbered R1, R2 and so on, and are never renumbered.
-- Each is one sentence in the form "When, While or If <condition>, the system <response>", with its why and one verify tag.
+- Requirements are numbered R1, R2 and so on. Tests carry these numbers, so one is never changed or reused. A new work folder carries on from the product's last number, and a requirement in it that changes shipped behavior gets a new number and names the one it replaces.
+- Each is one sentence in the form "When, While or If <condition>, the system <response>", with one verify tag and a why that names the goal it serves.
+- When a question is answered, write the answer into what it blocked and delete the question.
 - Work with no interface uses a scenario in place of a journey: a trigger, then what must be true afterwards.
 
 ### Implementation-plan.md (no budget)
@@ -127,7 +131,7 @@ Rules:
 
     ## Phase 0: human setup
     - [ ] P0-1 Create the staging database and add its URL to the deploy settings. Unblocks: Phase 1.
-    - [ ] P0-2 Get the client's answer to Q1. Unblocks: Phase 3.
+    - [ ] P0-2 Get the client's answer to Q1. Unblocks: Phase 2.
 
     ## Phase 1: Dispatcher assigns a job
     Delivers: R1, R2, R3
@@ -135,12 +139,20 @@ Rules:
     Decisions: assignment is one server action; shift hours come from the roster table.
     Done when: the R1 and R2 tests pass and R3 is shown in the browser.
 
+    ## Phase 2: Technician declines a job
+    Delivers: R4
+    Needs: Phase 1, P0-2
+    Decisions: a declined job keeps its history.
+    Known issues: the roster table can hold two shifts for one day, so check both.
+    Done when: the R4 test passes.
+
 Rules:
 - Each phase is a vertical slice that can be shown working, sized for one session and one pull request.
 - The riskiest phase comes first. Phases waiting on a client answer come last.
+- Phases are built in the order they appear. One added later takes the next free number, because renumbering leaves old mentions pointing at the wrong phase.
 - Every requirement appears in exactly one phase.
-- Phases hold decisions, not code.
-- Status stays short, because every build session reads it first.
+- Every phase has Delivers, Needs, Decisions and Done when, with "none" where there is nothing to say. Needs names the Phase 0 items and the earlier phases it builds on.
+- Phases hold decisions, not code. A choice that several phases share goes in Architecture.md, because each phase is built in a fresh session that would make it again.
 
 ## Repo files
 
@@ -173,6 +185,15 @@ Every requirement carries exactly one.
 
 When unsure between test and check, ask what breaks, for whom, and whether anyone would notice.
 
+## Where an issue goes
+
+Where the session that must act on it will look. A build session reads Status, its own phase, the requirements it delivers and the Phase 0 items it needs.
+
+- It affects one or two phases: a Known issues line in each.
+- It affects more: Known issues in Status. Every session reads Status, so keep it short.
+- Only a human can clear it: a Phase 0 item, which says what the human must do and nothing else. What a phase must know goes in the phase, because nobody rereads a ticked item.
+- It affects no phase in the plan: future.md.
+
 ## Where a lesson goes
 
 The cheapest place that prevents a repeat, in this order:
@@ -182,3 +203,9 @@ The cheapest place that prevents a repeat, in this order:
 3. One line in CLAUDE.md, only if nearly every task needs it.
 
 A choice with a reason goes in Decisions.md. If none of these fits, record nothing.
+
+## The doc check
+
+`check-docs.mjs`, beside this file, checks what a script can: that every goal, requirement, phase, Phase 0 item and open question has the parts shown above, that every number and link leads somewhere, and that every doc is inside its budget. It reads the labels and numbers in the forms the examples show, so keep to them.
+
+It changes nothing and prints one line for each thing that fails. Look at the doc before acting on a line, because a script can misread. If a count at the end is too low, part of a doc is in a form it can't read, so fix that first. Without Node, check by hand against the rules at the top of the script.

@@ -1,6 +1,6 @@
 {
   "name": "planning",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Planning workflow. Interviews the engineer and writes the planning docs for a product, feature or sprint, then grills those docs before any build starts. Skills: grill-me-write-docs and grill-my-docs.",
   "author": {
     "name": "Matt Aycoth",
