@@ -2,7 +2,7 @@
 name: grill-me-write-docs
 description: Interviews the engineer one question at a time and writes the planning docs for a product, feature or sprint, one section at a time. Covers Product.md, Architecture.md, DESIGN.md, Requirements.md and Implementation-plan.md. Use to plan a new product, feature or sprint once the client context has been captured in dev-context, or to bring the product docs back in line with shipped code before a sprint. Not for bugs or small tweaks, which need no planning docs.
 license: MIT
-compatibility: Written for Claude Code. Uses the AskUserQuestion tool, subagents and /deep-research where they exist. Carries doc-standards.md and default-stack.md, so it needs no other skill.
+compatibility: Written for Claude Code. Uses the AskUserQuestion tool, subagents and /deep-research where they exist. The doc check needs Node. Carries doc-standards.md, check-docs.mjs and default-stack.md, so it needs no other skill.
 argument-hint: "[mvp, feature name or sprint name]"
 disable-model-invocation: true
 ---
@@ -19,8 +19,10 @@ This skill writes files, so it cannot run in plan mode. If plan mode is on, ask 
 
 ## 1. Load the context
 
-- Read every debrief in `dev-context/`. Open a raw source only to check a quote or fill a gap.
-- If `planning-docs/Product.md` exists, this is an existing product. Read `CLAUDE.md`, the product docs and `future.md`, then the code the new work will touch.
+- Fetch and start from the latest default branch, so no merged doc, debrief or code is missing. If an open pull request changes the planning docs or `dev-context/`, ask whether to work on top of it.
+- Read every debrief in `dev-context/`. Open a raw source only to check a quote or fill a gap, but read it in full if it has no debrief. If the folder is missing or empty, the repo may keep client material out of Git. Look in the main checkout if this is a worktree, or ask where it is.
+- If `planning-docs/Product.md` exists, this is an existing product. Read `CLAUDE.md`, the product docs and `future.md`.
+- If the repo already has code, read what the new work will touch or could reuse.
 - Say back in a few lines what the client wants, why, and what is still unknown. Go on when the engineer agrees.
 
 ## 2. Existing product: reconcile first
@@ -60,7 +62,7 @@ Skip this step for a bug or a small tweak, and go to step 3.
 
 ## Stack
 
-For a new product, read [default-stack.md](default-stack.md) and propose the stack from it, naming each default the project should depart from and why. Settle each layer with the engineer. Record the choices and their reasons in Architecture.md, and add the skills and connectors the project needs to Phase 0 of the plan.
+For a new product, read [default-stack.md](default-stack.md) and propose the stack from it, naming each default the project should depart from and why. Settle each layer with the engineer. Record each choice, its reason and its skill in Architecture.md, and add the skills and connectors the project needs to Phase 0 of the plan.
 
 ## Requirements and the plan
 
@@ -78,6 +80,10 @@ When a decision needs outside facts, such as a library, an API or a regulation, 
 ## Finish
 
 - Park what did not make it in `future.md`, about 60 words an item.
-- Commit the planning docs.
+- Run the doc check that doc-standards.md describes, and fix what it reports about the docs you wrote. Leave the rest to the review:
+
+      node "${CLAUDE_SKILL_DIR}/check-docs.mjs" planning-docs/<work>
+
+- Commit the planning docs, and offer to push them or open a pull request, whichever the repo does.
 - Give the engineer the open client questions as one message they can send.
-- Tell the engineer to run the grill-my-docs skill in a fresh session before any build.
+- Tell the engineer that once the docs are merged or in an open pull request, the next step is the grill-my-docs skill in a fresh session, before any build.

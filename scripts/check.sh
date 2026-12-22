@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Checks that the repo still works as a plugin marketplace and as a skills CLI source.
 #
-#   1. The three copies of doc-standards.md are identical.
-#   2. Every skill's frontmatter name matches its folder.
-#   3. The marketplace and every plugin pass `claude plugin validate --strict`.
-#   4. The skills CLI discovers every skill.
-#   5. A plugin whose files changed since the base ref has a new version.
+#   1. The three copies of doc-standards.md and of check-docs.mjs are identical.
+#   2. check-docs.mjs passes its tests.
+#   3. Every skill's frontmatter name matches its folder.
+#   4. The marketplace and every plugin pass `claude plugin validate --strict`.
+#   5. The skills CLI discovers every skill.
+#   6. A plugin whose files changed since the base ref has a new version.
 #
 # Needs git, node 22.20 or later, and the claude CLI. Set BASE_REF to compare
 # versions against something other than origin/main. A BASE_REF that does not
@@ -17,19 +18,27 @@ failures=0
 fail() { echo "FAIL: $*"; failures=$((failures + 1)); }
 pass() { echo "ok:   $*"; }
 
-# 1. doc-standards.md copies
-source_file=plugins/planning/skills/grill-me-write-docs/doc-standards.md
-for copy in \
-  plugins/planning/skills/grill-my-docs/doc-standards.md \
-  plugins/build-loop/skills/build-phase/doc-standards.md; do
-  if cmp -s "$source_file" "$copy"; then
-    pass "$copy matches the source"
-  else
-    fail "$copy differs from $source_file. Run scripts/sync-doc-standards.sh"
-  fi
+# 1. Shared file copies
+source_dir=plugins/planning/skills/grill-me-write-docs
+for copy in plugins/planning/skills/grill-my-docs plugins/build-loop/skills/build-phase; do
+  for file in doc-standards.md check-docs.mjs; do
+    if cmp -s "$source_dir/$file" "$copy/$file"; then
+      pass "$copy/$file matches the source"
+    else
+      fail "$copy/$file differs from $source_dir/$file. Run scripts/sync-doc-standards.sh"
+    fi
+  done
 done
 
-# 2. Skill names
+# 2. The doc check
+if output=$(node --test scripts/check-docs.test.mjs 2>&1); then
+  pass "check-docs.mjs passes its tests"
+else
+  echo "$output"
+  fail "check-docs.mjs fails its tests"
+fi
+
+# 3. Skill names
 skills=()
 for skill_file in plugins/*/skills/*/SKILL.md; do
   folder=$(basename "$(dirname "$skill_file")")
@@ -43,7 +52,7 @@ for skill_file in plugins/*/skills/*/SKILL.md; do
   fi
 done
 
-# 3. Manifests
+# 4. Manifests
 if command -v claude >/dev/null 2>&1; then
   for target in . plugins/*/; do
     if output=$(claude plugin validate "$target" --strict 2>&1); then
@@ -57,7 +66,7 @@ else
   fail "the claude CLI is not installed, so the manifests were not validated"
 fi
 
-# 4. Skills CLI discovery
+# 5. Skills CLI discovery
 listing=$(DISABLE_TELEMETRY=1 npx --yes skills@latest add . --list 2>&1 | sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g') || true
 if echo "$listing" | grep -q "Found ${#skills[@]} skills"; then
   pass "the skills CLI found ${#skills[@]} skills"
@@ -73,7 +82,7 @@ for skill in "${skills[@]}"; do
   fi
 done
 
-# 5. Version bumps
+# 6. Version bumps
 base=${BASE_REF:-origin/main}
 version_of() { node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version'; }
 if git rev-parse --verify --quiet "$base^{commit}" >/dev/null; then

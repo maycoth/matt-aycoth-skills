@@ -26,11 +26,11 @@ Do not use it for a bug or a small tweak with no plan. Use plan mode, fix it, an
    ```
 
    Installed with the skills CLI, the command is `/build-phase`. Asking in plain words works too, such as "build phase 2 of the mvp plan". With no arguments, the skill reads the plan's Status and takes its current phase, or asks when more than one work folder is active.
-3. **Before writing code**, the skill reads `CLAUDE.md`, the plan's Status, this phase and the requirements it delivers. If a Phase 0 item this phase needs is unticked, it stops and lists what the human must do. If a requirement is ambiguous or rests on an open question, it stops and asks.
-4. **Implement.** One slice that works end to end, on a branch for this phase, following the plan's decisions. Anything else it notices goes under Known issues in the plan's Status.
+3. **Before writing code**, the skill fetches and works on a branch cut from the latest default branch. If another open pull request changes this work's docs, it first asks whether to build on top of it, wait or go ahead. Then it reads `CLAUDE.md`, the plan's Status, this phase, and the requirements it delivers with their journeys. If a Phase 0 item this phase needs is unticked, or an earlier phase it builds on is not done, it stops and lists what is missing. If a requirement is ambiguous or rests on an open question, it stops and asks.
+4. **Implement.** One slice that works end to end, following the plan's decisions. Anything else it notices goes where the session that needs it will look: in the one or two phases it affects, in the plan's Status if it affects more, or in `future.md` if it affects none.
 5. **Test only what the tags call for.** See the test policy below.
 6. **Verify each requirement and keep the evidence.** Then lint, typecheck and the full test suite must pass.
-7. **Record.** Tick the phase, update the plan's Status, and fix every line in a product doc that this phase made untrue.
+7. **Record.** Update the plan's Status, and fix every line in any doc that this phase, or a decision you made during it, made untrue. Then the doc check runs, and the skill fixes anything this phase broke.
 8. **Pull request and review.** One pull request, with each requirement and its evidence in the description. The skill runs `/code-review`, then starts a subagent that has not seen the session to check the diff against the phase's requirements. It fixes what affects correctness and skips style.
 9. **CI passes, a human merges, and the next phase starts.** The skill never merges.
 
@@ -56,6 +56,7 @@ The important things have tests and the unimportant things don't. Every requirem
 - **`CLAUDE.md` with the project's commands**: install, run, test one file, lint and typecheck.
 - **`REVIEW.md`** with the review rules. Planning seeds it.
 - **Git and a way to open pull requests**, such as the `gh` CLI or a GitHub connector.
+- **Node.js 18 or later**, for the doc check. Without it, the skill checks by hand against the rules listed at the top of the script.
 - **CI that runs the tests** on the pull request.
 - **A way to run the app**, so `check` requirements can be verified in the browser or against the API.
 - **The stack skills that `Architecture.md` names.** A project turns on only the skills and connectors for the stack it chose.
@@ -76,6 +77,7 @@ The checks a hook would run, such as lint and typecheck before a turn ends, use 
 ```
 skills/build-phase/SKILL.md
 skills/build-phase/doc-standards.md   a copy of the planning doc standards, so the skill works when installed alone
+skills/build-phase/check-docs.mjs     a copy of the script that checks docs against them
 ```
 
 ## Install

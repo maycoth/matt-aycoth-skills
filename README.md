@@ -39,7 +39,7 @@ The repo installs in two ways:
 1. **As a Claude Code plugin marketplace.** Install a workflow at project scope and it is on for everyone who works in that repo.
 2. **With the `skills` CLI from [skills.sh](https://skills.sh).** It copies the skill folders into a project for Claude Code or any other agent that reads `SKILL.md` folders.
 
-Every plugin here holds skills only. There are no hooks, agents, commands or MCP servers, so the two paths install the same skill text. [Which path to use](#which-path-to-use) covers the differences.
+Every plugin here holds skills only. There are no hooks, agents, commands or MCP servers, so the two paths install the same skill folders. The one script in them, `check-docs.mjs`, only reads planning docs and prints what fails. [Which path to use](#which-path-to-use) covers the differences.
 
 ## Install as Claude Code plugins
 
@@ -168,7 +168,7 @@ The skills then run under their plain names: `/capture-context`, `/grill-me-writ
 The skills CLI copies skill folders and nothing else. For this repo that is everything that matters:
 
 - **Nothing needs the full plugin.** No workflow depends on a hook, an agent, a command or an MCP server.
-- **Each skill works when installed alone.** `grill-my-docs` and `build-phase` carry their own copy of `doc-standards.md`, so neither reaches into another skill's folder.
+- **Each skill works when installed alone.** `grill-my-docs` and `build-phase` carry their own copies of `doc-standards.md` and `check-docs.mjs`, so neither reaches into another skill's folder.
 - **Each skill states what it needs** in the `compatibility` line of its `SKILL.md`. The READMEs stay behind in this repo, so that line is the note that travels with the skill.
 
 What the skills expect from the agent that runs them:
@@ -180,7 +180,9 @@ What the skills expect from the agent that runs them:
 | `grill-my-docs` | Subagents, for the cold read | Run the cold read in a second fresh session |
 | `build-phase` | Git, a way to open pull requests, `/code-review` and a subagent for the review | Review the diff against the requirements in a second fresh session |
 
-The skills were written for Claude Code. They use its argument placeholders, such as `$ARGUMENTS`, and three of them set `disable-model-invocation` so that only a person starts them. Another agent may show the placeholder as plain text and may ignore that setting. Most of the skills say what to do when an argument is missing, so they should still run, but they have not been tested outside Claude Code.
+All but `capture-context` also run `check-docs.mjs`, which needs Node.js 18 or later. Without it they check the docs by hand, against the rules listed at the top of the script.
+
+The skills were written for Claude Code. They use its placeholders, such as `$ARGUMENTS`, and three of them set `disable-model-invocation` so that only a person starts them. Another agent may show the placeholder as plain text and may ignore that setting. Most of the skills say what to do when an argument is missing, so they should still run, but they have not been tested outside Claude Code.
 
 ## Which path to use
 
@@ -212,6 +214,8 @@ planning-docs/archive/<work>/        shipped work
 CLAUDE.md, REVIEW.md, DESIGN.md      repo root
 ```
 
+A repo that holds several products gives each its own `planning-docs/<product>/`, laid out the same way.
+
 - Most planning docs have a word budget. A doc at its budget gets shorter before it gets a new sentence. Only the `grill-my-docs` review adds first, and only the engineer raises a budget.
 - Every requirement carries one verify tag: `test`, `eval` or `check`. Automated tests exist only where a tag or a past bug calls for one.
 - Each build phase runs in a fresh session and ends in one pull request that a human merges.
@@ -231,18 +235,19 @@ plugins/
   planning/
     .claude-plugin/plugin.json
     README.md                          the Planning workflow
-    skills/grill-me-write-docs/        SKILL.md, doc-standards.md, default-stack.md
-    skills/grill-my-docs/              SKILL.md, doc-standards.md
+    skills/grill-me-write-docs/        SKILL.md, doc-standards.md, check-docs.mjs, default-stack.md
+    skills/grill-my-docs/              SKILL.md, doc-standards.md, check-docs.mjs
   build-loop/
     .claude-plugin/plugin.json
     README.md                          the Build loop workflow
-    skills/build-phase/                SKILL.md, doc-standards.md
+    skills/build-phase/                SKILL.md, doc-standards.md, check-docs.mjs
   product-lifecycle/
     .claude-plugin/plugin.json         depends on the three plugins above
     README.md                          the whole path, and continuous development
 scripts/
-  check.sh                             validates manifests, skills and the shared file
-  sync-doc-standards.sh                copies doc-standards.md to the skills that carry it
+  check.sh                             validates manifests, skills and the shared files
+  check-docs.test.mjs                  tests check-docs.mjs
+  sync-doc-standards.sh                copies the shared files to the skills that carry them
 .github/workflows/check.yml            runs scripts/check.sh on every pull request
 ```
 
@@ -250,9 +255,10 @@ The skills CLI finds the skills through `.claude-plugin/marketplace.json`, so th
 
 ## Maintaining this repo
 
-- **`doc-standards.md` lives in three skill folders.** The copy in `plugins/planning/skills/grill-me-write-docs/` is the source. After editing it, run `scripts/sync-doc-standards.sh` to update the other two.
-- **Bump the version when a plugin changes.** Each `plugin.json` pins a `version`, and people who installed the plugin get a new copy only when it changes. A change to `doc-standards.md` touches both `planning` and `build-loop`.
-- **Run `scripts/check.sh` before pushing.** It checks that the three copies match, that the marketplace and every plugin pass `claude plugin validate --strict`, that the skills CLI finds all four skills, and that a changed plugin has a new version. CI runs the same script on every pull request.
+- **`doc-standards.md` and `check-docs.mjs` live in three skill folders.** The copies in `plugins/planning/skills/grill-me-write-docs/` are the source. After editing either, run `scripts/sync-doc-standards.sh` to update the other two.
+- **Change those two files together.** The script reads the labels, numbers and budgets in the form the standards show them. Its tests use the standards' own examples, so they fail when the two disagree.
+- **Bump the version when a plugin changes.** Each `plugin.json` pins a `version`, and people who installed the plugin get a new copy only when it changes. A change to a shared file touches both `planning` and `build-loop`.
+- **Run `scripts/check.sh` before pushing.** It checks that the three copies match, that `check-docs.mjs` passes its tests, that the marketplace and every plugin pass `claude plugin validate --strict`, that the skills CLI finds all four skills, and that a changed plugin has a new version. CI runs the same script on every pull request.
 - **Try a change before releasing it.** `claude --plugin-dir ./plugins` loads every plugin from your checkout for one session.
 
 ## Credits

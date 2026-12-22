@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
-# Copies doc-standards.md from its source to the other skills that carry it.
+# Copies doc-standards.md, and check-docs.mjs that checks docs against it, from
+# their source to the other skills that carry them.
 #
-# The copy in grill-me-write-docs is the source. grill-my-docs and build-phase
-# each ship an identical copy so that every skill works when installed alone.
-# Run this after editing the source, then bump the version of both plugins.
+# The copies in grill-me-write-docs are the source. grill-my-docs and build-phase
+# each ship identical copies so that every skill works when installed alone.
+# Run this after editing a source, then bump the version of both plugins.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-source_file=plugins/planning/skills/grill-me-write-docs/doc-standards.md
+source_dir=plugins/planning/skills/grill-me-write-docs
 copies=(
-  plugins/planning/skills/grill-my-docs/doc-standards.md
-  plugins/build-loop/skills/build-phase/doc-standards.md
+  plugins/planning/skills/grill-my-docs
+  plugins/build-loop/skills/build-phase
 )
 
 for copy in "${copies[@]}"; do
-  cp "$source_file" "$copy"
-  echo "synced $copy"
+  for file in doc-standards.md check-docs.mjs; do
+    cp "$source_dir/$file" "$copy/$file"
+    echo "synced $copy/$file"
+  done
 done

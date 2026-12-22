@@ -12,4 +12,4 @@ House defaults. Propose them, name any the project should depart from and why, a
 | Tests and CI | Playwright for the journey tests, run in Vercel CI | Playwright, which a cloud thread can also use to open a browser |
 | Discovery | Circleback for transcripts, Composio for email | Both connectors |
 
-Record each choice and its reason in Architecture.md. Add the skills and connectors the project needs to Phase 0 of the plan.
+Record each choice, its reason and its skill in Architecture.md. Add the skills and connectors the project needs to Phase 0 of the plan.
