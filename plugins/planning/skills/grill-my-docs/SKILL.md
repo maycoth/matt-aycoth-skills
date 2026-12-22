@@ -41,6 +41,7 @@ Run the doc check that doc-standards.md describes:
 
 Then check what a script can't:
 
+- Links the script says it did not check: each one opens in the client material you found in step 2.
 - Problems, not solutions: no requirement restates a client's proposed solution without the problem behind it.
 - Tags: `test` is used where the standards call for it and nowhere else, and LLM behavior is tagged `eval`.
 - Plan: every phase is a slice that can be shown working, no phase contains code, phases waiting on the client come last, and every issue is where the standards say an issue goes.

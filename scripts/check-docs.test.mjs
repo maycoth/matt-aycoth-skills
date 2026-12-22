@@ -81,6 +81,7 @@ const raised = (words) => long.replace("\n\n", `\n\nBudget: ${words} words. Why:
 const overBudget = edit([PRODUCT, "# Product\n", long]);
 const overRaised = edit([PRODUCT, "# Product\n", raised("1,010")]);
 const noReason = edit([PRODUCT, "# Product\n", raised("9,000").replace(" Why: two users.", "")]);
+const emptyReason = edit([PRODUCT, "# Product\n", raised("9,000").replace("two users.", "")]);
 const lowDown = edit([PRODUCT, "# Product\n", raised("9,000").replace("Budget", "Purpose: speed.\n\nBudget")]);
 const calmGoal = [PRODUCT, "G3 Fewer", "G4 Calm. Signal: none.\nG3 Fewer"];
 const shippedR40 = "- R40 [test] When a shift ends, it ends. Why: G4.\n";
@@ -204,6 +205,10 @@ const faults = {
   "a budget is raised without a reason": [
     noReason,
     `${PRODUCT} ${wc(noReason[PRODUCT])} words, over its budget of 1000`,
+  ],
+  "a budget is raised with an empty reason": [
+    emptyReason,
+    `${PRODUCT} ${wc(emptyReason[PRODUCT])} words, over its budget of 1000`,
   ],
   "a budget is raised somewhere other than the first line": [
     lowDown,
