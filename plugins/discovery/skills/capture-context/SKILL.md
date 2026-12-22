@@ -28,7 +28,7 @@ Source to capture: $ARGUMENTS
 5. Draft the debrief beside the source as `YYYY-MM-DD-<call|email|doc>-<slug>.debrief.md`, in the format below.
 6. For a call, ask the person who ran it the debrief questions, one at a time, skipping any the transcript already answers. For emails and documents, ask only if something is unclear.
 7. Add the answers under "Not in the transcript", show the debrief, and apply corrections.
-8. Commit the new files together, and offer to push them or open a pull request, whichever the repo does. Git skips ignored files without a word. Never force them. If it ignores an original but not the text copy, ask before you commit the copy. Say which files are ignored and where they are, since no other checkout has them.
+8. Commit the new files together, and offer to push them or open a pull request, whichever the repo does. If Git ignores all of them, commit and push nothing. Git skips ignored files without a word. Never force them. If it ignores an original but not the text copy, ask before you commit the copy. Say which files are ignored and where they are, since no other checkout has them.
 
 ## Debrief format
 
