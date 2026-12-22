@@ -52,7 +52,7 @@ It finishes by parking what did not fit in `future.md`, running the doc check, c
 /planning:grill-my-docs mvp
 ```
 
-Run it in a new session, not the one that wrote the docs. A reviewer who watched the docs being written fills the gaps from memory. If the skill sees that its session wrote the docs, it stops and says so. It starts from the latest docs, and asks what to do when an open pull request already changes them.
+Run it in a new session, not the one that wrote the docs. A reviewer who watched the docs being written fills the gaps from memory. If the skill sees that its session wrote the docs, it stops and says so. It starts from the latest default branch, so merge the docs or open a pull request first. If an open pull request changes them, it asks whether to work on top of it.
 
 To review only some topics, name them after the work folder, such as `/planning:grill-my-docs mvp billing and permissions`. Steps 1 to 4 then keep to those topics, and the close still checks everything.
 

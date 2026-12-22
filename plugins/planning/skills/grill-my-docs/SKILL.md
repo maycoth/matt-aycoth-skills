@@ -11,13 +11,13 @@ disable-model-invocation: true
 
 Find what is wrong with the planning docs before the build does. Never change a doc on your own. Raise the problem, let the engineer decide, then write their decision into the doc.
 
-Request: $ARGUMENTS
-
-It names the work folder to review, under `planning-docs/` at the repo root. If it names none, use the only work folder outside the archive, or ask. Anything else in it is a focus: keep steps 1 to 4 to those topics. Step 6 still checks everything.
-
 If this session wrote these docs, stop and ask the engineer to run this skill in a fresh session. A reviewer who watched the docs being written fills the gaps from memory.
 
 Read [doc-standards.md](doc-standards.md) first. The docs are checked against it. Then fetch and start from the latest default branch, so you review the latest docs. If an open pull request changes them or `dev-context/`, ask whether to work on top of it.
+
+Request: $ARGUMENTS
+
+It names the work folder to review, under `planning-docs/` at the repo root. If it names none, use the only work folder outside the archive, or ask. Anything else in it is a focus: keep steps 1 to 4 to those topics. Step 6 still checks everything.
 
 ## 1. Cold read
 

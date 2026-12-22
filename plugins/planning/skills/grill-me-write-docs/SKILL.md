@@ -86,4 +86,4 @@ When a decision needs outside facts, such as a library, an API or a regulation, 
 
 - Commit the planning docs, and offer to push them or open a pull request, whichever the repo does.
 - Give the engineer the open client questions as one message they can send.
-- Tell the engineer to run the grill-my-docs skill in a fresh session before any build.
+- Tell the engineer that once the docs are merged or in an open pull request, the next step is the grill-my-docs skill in a fresh session, before any build.

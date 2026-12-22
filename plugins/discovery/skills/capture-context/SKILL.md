@@ -22,7 +22,7 @@ Source to capture: $ARGUMENTS
    - If more than one meeting or thread matches, list them and ask which. If a connector is missing, say which one and ask for the content as a file.
 2. Settle where it goes.
    - If Git ignores `dev-context/`, the repo keeps client material out on purpose. Use the folder in the main checkout, never one in a worktree, because removing a worktree deletes ignored files without a warning.
-   - If not, fetch and start from the latest default branch, so every earlier debrief is here and the commit doesn't land on other work.
+   - If not, fetch and start from the latest default branch, so every earlier debrief is here and the commit doesn't land on other work. If an open pull request adds to `dev-context/`, ask whether to work on top of it.
 3. File the source unchanged in `dev-context/` at the repo root as `YYYY-MM-DD-<call|email|doc>-<slug>.md`, dated by the meeting or the last email. Keep speaker names. Do not summarize or tidy it.
 4. Read the earlier debriefs in `dev-context/`, so this one can flag what changed.
 5. Draft the debrief beside the source as `YYYY-MM-DD-<call|email|doc>-<slug>.debrief.md`, in the format below.

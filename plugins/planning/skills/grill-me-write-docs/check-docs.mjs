@@ -3,8 +3,9 @@
 //
 //   node check-docs.mjs planning-docs/<work>
 //
-// It prints one line for each thing that fails, then how much it read, and exits
-// with 1 if anything failed. Without Node, check these rules by hand:
+// It prints one line for each thing that fails, then how much it read and what it
+// could not check, and exits with 1 if anything failed. Without Node, check these
+// rules by hand:
 //
 //   Goals         Each has a Signal, and is named by a requirement, shipped or
 //                 planned, or by an item in future.md that isn't dropped.
@@ -51,11 +52,17 @@ function gitRoot(folder) {
 function load(path) {
   const found = existsSync(path);
   const text = found ? readFileSync(path, "utf8") : "";
-  let fenced = false;
+  // An example in a code block is not the doc's own, so those lines are blanked.
+  let opened = null;
   const raw = text.split(/\r?\n/).map((line) => {
-    const fence = /^\s*(```|~~~)/.test(line);
-    if (fence) fenced = !fenced;
-    return fence || fenced ? "" : line; // an example in a code block is not the doc's own
+    const marks = line.match(/^\s*(`{3,}(?=[^`]*$)|~{3,})/)?.[1];
+    if (!opened) {
+      opened = marks ?? null;
+      return opened ? "" : line;
+    }
+    // The same marks close it, at least as many and with nothing after them.
+    if (marks?.startsWith(opened) && line.trim() === marks) opened = null;
+    return "";
   });
   const lines = raw.map((line) =>
     line
@@ -277,7 +284,8 @@ builds.forEach((phase, index) => {
 });
 
 for (const item of items) {
-  const named = /\bphases?\b/i.test(item.unblocks);
+  const named =
+    phasesIn(item.unblocks).length || /\b(all|every)\b.*\bphases?\b/i.test(item.unblocks);
   failEntry(plan, item, [!named && "does not say which phase it unblocks"]);
 }
 for (const question of questions) {
@@ -336,19 +344,29 @@ function questionsIn(line) {
   return numbersIn(line.replace(/\bQ[1-4]\s+(FY)?\d{2,4}\b/g, ""), "Q"); // Q3 2027 is a quarter
 }
 
+// A repo can keep client material out of Git, so the whole folder may be missing.
 const context = join(repo, "dev-context");
+let unchecked = 0;
 for (const doc of docs) {
   doc.raw.forEach((line, i) => {
-    const links = line.replace(/`[^`]*`/g, "").matchAll(/\]\(<?([^)>\s]+)/g);
-    for (const [, target] of links) {
+    for (const target of linksIn(line)) {
       if (/^([a-z][a-z\d+.-]*:|#|\/\/)/i.test(target)) continue;
       const path = target.replace(/[?#].*/, "").replace(/%20/g, " ");
       const file = path.startsWith("/") ? join(repo, path) : resolve(dirname(doc.path), path);
-      // A repo can keep client material out of Git, so the whole folder may be missing.
-      const absent = file.startsWith(context) && !existsSync(context);
-      if (!absent && !existsSync(file)) fail(doc, i + 1, `the link to ${target} opens nothing`);
+      if (file.startsWith(context) && !existsSync(context)) unchecked += 1;
+      else if (!existsSync(file)) fail(doc, i + 1, `the link to ${target} opens nothing`);
     }
   });
+}
+
+// Finds [a](x.md), [a](<x y.md>), [a](x_(1).md) and the reference form, [a]: x.md.
+function linksIn(line) {
+  const text = line.replace(/`[^`]*`/g, "");
+  const inline = /\]\(\s*(?:<([^<>]*)>|((?:[^\s()]|\([^\s()]*\))+))/g;
+  const reference = /^\s*\[(?!\^)[^\]]+\]:\s*(?:<([^<>]*)>|(\S+))(?:\s+["'(].*)?\s*$/g;
+  return [...text.matchAll(inline), ...text.matchAll(reference)].map(
+    ([, bracketed, plain]) => bracketed ?? plain,
+  );
 }
 
 // The standard budgets are the numbers in the headings of doc-standards.md.
@@ -360,7 +378,10 @@ const budgets = new Map(
   ),
 );
 for (const doc of docs) {
-  const raised = doc.lines.slice(0, 10).join("\n").match(/^\s*Budget:\s*([\d,]+) words/im);
+  // A raised budget is the first line under the title, and gives its reason.
+  const raised = doc.lines
+    .join("\n")
+    .match(/^\s*(?:#.*\n\s*)?Budget:\s*([\d,]+) words\b.*\bWhy:\s*\S/i);
   const budget = raised ? toNumber(raised[1]) : budgets.get(basename(doc.path));
   const words = doc.text.split(/\s+/).filter(Boolean).length;
   if (words > budget) fail(doc, 0, `${words} words, over its budget of ${budget}`);
@@ -379,6 +400,10 @@ for (const { doc, line, message } of failures) {
 process.stdout.write(
   `Read ${goals.length} goals, ${requirements.length} requirements, ${builds.length} phases, ` +
     `${items.length} Phase 0 items and ${questions.length} open questions. ` +
-    `Failures: ${failures.length}.\n`,
+    `Failures: ${failures.length}.` +
+    (unchecked
+      ? ` Not checked: ${unchecked} links into dev-context/, which is not in this checkout.`
+      : "") +
+    "\n",
 );
 process.exitCode = failures.length ? 1 : 0;

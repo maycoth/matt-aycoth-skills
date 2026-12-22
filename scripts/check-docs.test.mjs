@@ -80,6 +80,8 @@ const long = `# Product\n\n${"word ".repeat(1000)}\n`;
 const raised = (words) => long.replace("\n\n", `\n\nBudget: ${words} words. Why: two users.\n\n`);
 const overBudget = edit([PRODUCT, "# Product\n", long]);
 const overRaised = edit([PRODUCT, "# Product\n", raised("1,010")]);
+const noReason = edit([PRODUCT, "# Product\n", raised("9,000").replace(" Why: two users.", "")]);
+const lowDown = edit([PRODUCT, "# Product\n", raised("9,000").replace("Budget", "Purpose: speed.\n\nBudget")]);
 const calmGoal = [PRODUCT, "G3 Fewer", "G4 Calm. Signal: none.\nG3 Fewer"];
 const shippedR40 = "- R40 [test] When a shift ends, it ends. Why: G4.\n";
 const nothingNamesIt = `${PRODUCT} G4: no requirement, shipped or planned, and no item in future.md names it`;
@@ -147,6 +149,10 @@ const faults = {
     edit([PLAN, " Unblocks: Phase 1.", ""]),
     `${PLAN} P0-1: does not say which phase it unblocks`,
   ],
+  "a Phase 0 item names a phase but not which": [
+    edit([PLAN, "Unblocks: Phase 1.", "Unblocks: Phase TBD."]),
+    `${PLAN} P0-1: does not say which phase it unblocks`,
+  ],
   "a question blocks nothing": [
     edit([SPEC, " Blocks: R4, Phase 2.", ""]),
     `${SPEC} Q1: does not say what it blocks`,
@@ -171,6 +177,10 @@ const faults = {
     edit([SPEC, "## Journey", "See [the map](../Architecture.md#map).\n\n## Journey"]),
     `${SPEC} the link to ../Architecture.md#map opens nothing`,
   ],
+  "a reference link opens nothing": [
+    edit([SPEC, "## Journey", "See [the map][arch].\n\n[arch]: ../Architecture.md\n\n## Journey"]),
+    `${SPEC} the link to ../Architecture.md opens nothing`,
+  ],
   "a link that opens nothing has a stray percent sign": [
     edit([SPEC, "## Journey", "See [the rate](50%.md).\n\n## Journey"]),
     `${SPEC} the link to 50%.md opens nothing`,
@@ -182,6 +192,14 @@ const faults = {
   "a doc is over a raised budget": [
     overRaised,
     `${PRODUCT} ${wc(overRaised[PRODUCT])} words, over its budget of 1010`,
+  ],
+  "a budget is raised without a reason": [
+    noReason,
+    `${PRODUCT} ${wc(noReason[PRODUCT])} words, over its budget of 1000`,
+  ],
+  "a budget is raised somewhere other than the first line": [
+    lowDown,
+    `${PRODUCT} ${wc(lowDown[PRODUCT])} words, over its budget of 1000`,
   ],
   // Once, and not again for every number in it.
   "requirements are in a form it can't read": [
@@ -289,6 +307,30 @@ const fine = {
     "## Journey",
     "```\n- R9 [test] See [this](nowhere.md) and G9.\n```\n\n## Journey",
   ]),
+  "a code block that holds a shorter fence": edit([
+    SPEC,
+    "## Journey",
+    "````\n- R8 [test] One.\n```\n- R9 [test] Two.\n````\n\n## Journey",
+  ]),
+  "a line that starts with inline code in triple backticks": edit([
+    SPEC,
+    "## Journey",
+    "```npm test``` runs the tests.\n\n## Journey",
+  ]),
+  "an item that unblocks every phase": edit([
+    PLAN,
+    "Unblocks: Phase 1.",
+    "Unblocks: every phase.",
+  ]),
+  "links with spaces, parentheses and references": {
+    ...edit([
+      SPEC,
+      "## Journey",
+      "See [a](<job map.md>), [b](job_(1).md), [c][d] and a note[^1].\n\n[d]: job%20map.md\n[^1]: Explained here.\n\n## Journey",
+    ]),
+    "planning-docs/mvp/job map.md": "",
+    "planning-docs/mvp/job_(1).md": "",
+  },
   "Windows line endings": { ...sample, [SPEC]: sample[SPEC].replaceAll("\n", "\r\n") },
   "shipped work that names a goal and is mentioned": {
     ...edit(calmGoal, [PLAN, "keeps its history", "keeps its history, like R40"]),
@@ -322,6 +364,18 @@ test("gives the line a failure is on", () => {
   const files = edit([SPEC, "R3 [check]", "R3"]);
   const place = `${SPEC}:${lineOf(files[SPEC], "- R3 ")}`;
   assert.deepEqual(run(files).failures, [`${place} R3: no verify tag`]);
+});
+
+test("says when it could not check links to client material", () => {
+  const files = edit([
+    SPEC,
+    "## Journey",
+    "See [a](../../dev-context/a.md) and [b](../../dev-context/b.md).\n\n## Journey",
+  ]);
+  const { status, summary } = run(files);
+  assert.equal(status, 0);
+  assert.match(summary, /Not checked: 2 links into dev-context\/, which is not in this checkout\.$/);
+  assert.doesNotMatch(run(sample).summary, /Not checked/);
 });
 
 test("says how to use it when the folder holds no work", () => {

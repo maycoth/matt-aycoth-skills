@@ -27,7 +27,7 @@ Do not use it to write requirements, features or plans. A debrief records and se
    ```
 
    Installed with the skills CLI, the command is `/capture-context`.
-3. The skill fetches the source, starts from the latest default branch, files the source unchanged in `dev-context/`, reads the earlier debriefs so it can flag what changed, and drafts the debrief beside the source.
+3. The skill fetches the source, files it unchanged in `dev-context/`, reads the earlier debriefs so it can flag what changed, and drafts the debrief beside the source. It works from the latest default branch, or in the main checkout as it is when Git ignores `dev-context/`.
 4. For a call, it asks whoever ran it the debrief questions, one at a time, skipping any the transcript already answers:
    - What mattered most to them that they said least about?
    - Was anything agreed before or after the recording?
@@ -58,7 +58,7 @@ A debrief has up to five sections, and leaves out any that would be empty:
 - A `dev-context/` folder at the repo root. The skill creates it on first use.
 - File names of the form `YYYY-MM-DD-<call|email|doc>-<slug>.md`, dated by the meeting or the last email. The debrief takes the same name with `.debrief.md`.
 - `dev-context/` treated as reference only. The project's `CLAUDE.md` should say to read a debrief when a requirement is unclear and never to load the folder whole.
-- A private repository, because client transcripts and emails are committed as they are. To keep them out of Git instead, ignore `dev-context/`. The files then exist only in the main checkout on the machine that captured them, so plan and review on that machine.
+- A private repository, because client transcripts and emails are committed as they are. To keep them out of Git instead, ignore `dev-context/`. The files then exist only in the main checkout on the machine that captured them, so plan and review on that machine. Ignoring the folder does nothing for client files that were already committed. They stay in the history and on the remote until you remove them from both.
 
 ## Connectors
 
