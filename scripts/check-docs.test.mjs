@@ -147,11 +147,15 @@ const faults = {
   ],
   "a Phase 0 item names no phase": [
     edit([PLAN, " Unblocks: Phase 1.", ""]),
-    `${PLAN} P0-1: does not say which phase it unblocks`,
+    `${PLAN} P0-1: no phase number after Unblocks`,
   ],
   "a Phase 0 item names a phase but not which": [
     edit([PLAN, "Unblocks: Phase 1.", "Unblocks: Phase TBD."]),
-    `${PLAN} P0-1: does not say which phase it unblocks`,
+    `${PLAN} P0-1: no phase number after Unblocks`,
+  ],
+  "a Phase 0 item says it unblocks every phase": [
+    edit([PLAN, "Unblocks: Phase 1.", "Unblocks: every phase."]),
+    `${PLAN} P0-1: no phase number after Unblocks`,
   ],
   "a question blocks nothing": [
     edit([SPEC, " Blocks: R4, Phase 2.", ""]),
@@ -180,6 +184,10 @@ const faults = {
   "a reference link opens nothing": [
     edit([SPEC, "## Journey", "See [the map][arch].\n\n[arch]: ../Architecture.md\n\n## Journey"]),
     `${SPEC} the link to ../Architecture.md opens nothing`,
+  ],
+  "a link opens nothing in a folder named like dev-context": [
+    edit([SPEC, "## Journey", "See [notes](../../dev-context-notes/a.md).\n\n## Journey"]),
+    `${SPEC} the link to ../../dev-context-notes/a.md opens nothing`,
   ],
   "a link that opens nothing has a stray percent sign": [
     edit([SPEC, "## Journey", "See [the rate](50%.md).\n\n## Journey"]),
@@ -316,11 +324,6 @@ const fine = {
     SPEC,
     "## Journey",
     "```npm test``` runs the tests.\n\n## Journey",
-  ]),
-  "an item that unblocks every phase": edit([
-    PLAN,
-    "Unblocks: Phase 1.",
-    "Unblocks: every phase.",
   ]),
   "links with spaces, parentheses and references": {
     ...edit([

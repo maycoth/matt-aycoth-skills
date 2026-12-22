@@ -13,8 +13,8 @@
 //                 one phase that delivers it.
 //   Phases        Each has Delivers, Needs, Decisions and Done when, and needs
 //                 no later phase.
-//   Phase 0       Each item says which phase it unblocks, and that phase lists
-//                 the item under Needs. No earlier phase needs it.
+//   Phase 0       Each item gives the number of the phase it unblocks, and that
+//                 phase lists the item under Needs. No earlier phase needs it.
 //   Questions     Each says what it blocks.
 //   Numbers       Each G, R, Q, P0 and Phase number is defined once, and none is
 //                 mentioned that isn't defined. No other work folder has used
@@ -23,7 +23,7 @@
 //   Size          Each doc that has a word budget is inside it.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import process from "node:process";
 import { fileURLToPath, URL } from "node:url";
 
@@ -284,9 +284,7 @@ builds.forEach((phase, index) => {
 });
 
 for (const item of items) {
-  const named =
-    phasesIn(item.unblocks).length || /\b(all|every)\b.*\bphases?\b/i.test(item.unblocks);
-  failEntry(plan, item, [!named && "does not say which phase it unblocks"]);
+  failEntry(plan, item, [!phasesIn(item.unblocks).length && "no phase number after Unblocks"]);
 }
 for (const question of questions) {
   failEntry(spec, question, [!after(question.text, "Blocks") && "does not say what it blocks"]);
@@ -353,7 +351,8 @@ for (const doc of docs) {
       if (/^([a-z][a-z\d+.-]*:|#|\/\/)/i.test(target)) continue;
       const path = target.replace(/[?#].*/, "").replace(/%20/g, " ");
       const file = path.startsWith("/") ? join(repo, path) : resolve(dirname(doc.path), path);
-      if (file.startsWith(context) && !existsSync(context)) unchecked += 1;
+      const inContext = `${file}${sep}`.startsWith(`${context}${sep}`);
+      if (inContext && !existsSync(context)) unchecked += 1;
       else if (!existsSync(file)) fail(doc, i + 1, `the link to ${target} opens nothing`);
     }
   });
