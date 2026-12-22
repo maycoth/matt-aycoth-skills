@@ -380,7 +380,7 @@ for (const doc of docs) {
   // A raised budget is the first line under the title, with its reason on that line.
   const raised = doc.lines
     .join("\n")
-    .match(/^\s*(?:#.*\n\s*)?Budget:\s*([\d,]+) words\b.*\bWhy:.*\S/i);
+    .match(/^\s*(?:#.*\n\s*)?Budget:[ \t]*([\d,]+) words\b.*\bWhy:.*\S/i);
   const budget = raised ? toNumber(raised[1]) : budgets.get(basename(doc.path));
   const words = doc.text.split(/\s+/).filter(Boolean).length;
   if (words > budget) fail(doc, 0, `${words} words, over its budget of ${budget}`);
