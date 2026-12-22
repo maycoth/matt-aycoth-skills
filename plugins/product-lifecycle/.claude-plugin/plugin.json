@@ -1,6 +1,6 @@
 {
   "name": "product-lifecycle",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "All three workflows in one install: discovery, planning and build-loop. Takes a client product from the first call to ongoing sprints.",
   "author": {
     "name": "Matt Aycoth",

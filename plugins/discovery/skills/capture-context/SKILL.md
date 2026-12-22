@@ -23,16 +23,16 @@ Source to capture: $ARGUMENTS
 2. Settle where it goes.
    - If Git ignores `dev-context/`, the repo keeps client material out on purpose. Use the folder in the main checkout, never one in a worktree, because removing a worktree deletes ignored files without a warning.
    - If not, fetch and start from the latest default branch, so every earlier debrief is here and the commit doesn't land on other work. If an open pull request adds to `dev-context/`, ask whether to work on top of it.
-3. File the source unchanged in `dev-context/` at the repo root as `YYYY-MM-DD-<call|email|doc>-<slug>.md`, dated by the meeting or the last email. Keep speaker names. Do not summarize or tidy it.
+3. File the source unchanged in `dev-context/` at the repo root as `YYYY-MM-DD-<call|email|doc>-<slug>.md`, dated by the meeting, the last email, or the day the client sent the document. If nothing shows that day, ask. Keep speaker names. Do not summarize or tidy it. Copy a file that isn't plain text, such as a PDF, as it is, with its own extension. Then write out everything it says and shows in a `.md` file with the same name, because later sessions may not be able to open the original.
 4. Read the earlier debriefs in `dev-context/`, so this one can flag what changed.
 5. Draft the debrief beside the source as `YYYY-MM-DD-<call|email|doc>-<slug>.debrief.md`, in the format below.
 6. For a call, ask the person who ran it the debrief questions, one at a time, skipping any the transcript already answers. For emails and documents, ask only if something is unclear.
 7. Add the answers under "Not in the transcript", show the debrief, and apply corrections.
-8. Commit the source and the debrief together, and offer to push them or open a pull request, whichever the repo does. If Git ignores `dev-context/`, don't commit and never force it. Say where the files are instead, since no other checkout has them.
+8. Commit the new files together, and offer to push them or open a pull request, whichever the repo does. If Git ignores `dev-context/`, don't commit and never force it. Say where the files are instead, since no other checkout has them.
 
 ## Debrief format
 
-    # Debrief: <meeting or thread>, <date>
+    # Debrief: <meeting, thread or document>, <date>
     Source: <file name>
     People: <name and role>, ...
 

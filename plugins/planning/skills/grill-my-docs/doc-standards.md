@@ -91,7 +91,7 @@ Three sections: Next, Later, Dropped. About 60 words an item. Groomed at every s
 
 ## Work docs
 
-One folder for each MVP, feature or sprint. Moved to the archive when the work ships.
+One folder for each MVP, feature or sprint. The first planning session after the work ships moves it to the archive.
 
 ### Requirements.md (2,000 words)
 
@@ -103,11 +103,11 @@ Starts with Scope in one paragraph, then Non-goals. Then one section for each jo
     Flow:
     1. The dispatcher opens the board and sees unassigned jobs first. Empty state: "No open jobs".
     2. The dispatcher opens a job and picks a technician from those on shift.
-    3. The job moves to Assigned and the technician is notified.
+    3. The job moves to Assigned.
     Requirements:
-    - R1 [test] When a dispatcher assigns a job, the system records the technician and the time. Why: G2, and billing reads this record.
+    - R1 [test] When a dispatcher assigns a job, the system marks it Assigned and records the technician and the time. Why: G2, and billing reads this record.
     - R2 [test] If the technician is off shift, the system refuses the assignment. Why: G2, and the client was fined for off-shift dispatch.
-    - R3 [check] While jobs are loading, the board shows a placeholder list. Why: G2.
+    - R3 [check] When the board opens, it lists unassigned jobs first, or says "No open jobs". Why: G2.
     - R4 [test] When a technician declines a job, the system puts it back to unassigned. Why: G2.
 
 Ends with Open questions:
@@ -117,6 +117,7 @@ Ends with Open questions:
 Rules:
 - Requirements are numbered R1, R2 and so on. Tests carry these numbers, so one is never changed or reused. A new work folder carries on from the product's last number, and a requirement in it that changes shipped behavior gets a new number and names the one it replaces.
 - Each is one sentence in the form "When, While or If <condition>, the system <response>", with one verify tag and a why that names the goal it serves.
+- Anything a flow shows that must be built is also in a requirement, because a phase builds and verifies only its requirements.
 - When a question is answered, write the answer into what it blocked and delete the question.
 - Work with no interface uses a scenario in place of a journey: a trigger, then what must be true afterwards.
 

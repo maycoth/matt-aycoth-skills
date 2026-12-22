@@ -104,7 +104,7 @@ const faults = {
     `${SPEC} R3: 2 verify tags`,
   ],
   "a why names no goal": [
-    edit([SPEC, "placeholder list. Why: G2.", "placeholder list. Why: it is calmer."]),
+    edit([SPEC, 'or says "No open jobs". Why: G2.', 'or says "No open jobs". Why: it is calmer.']),
     `${SPEC} R3: no Why that names a goal`,
   ],
   "a requirement is in no phase": [
@@ -252,8 +252,8 @@ const fine = {
   ]),
   "a wrapped line that starts with another number": edit([
     SPEC,
-    "shows a placeholder list. Why: G2.",
-    "shows the list from\n  R1. Why: G2.",
+    'or says "No open jobs". Why: G2.',
+    "or repeats\n  R1. Why: G2.",
   ]),
   "a bullet that mentions a number first": edit([
     SPEC,

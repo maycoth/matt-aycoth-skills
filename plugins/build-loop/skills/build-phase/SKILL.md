@@ -19,7 +19,7 @@ Work: `planning-docs/$work` at the repo root. Phase: $phase. If the work is miss
 - Read `CLAUDE.md`, the plan's Status and this phase, and the requirements this phase delivers with the journeys they belong to. Read Architecture.md and DESIGN.md where the phase touches them, and use the stack skills Architecture.md names.
 - Read [doc-standards.md](doc-standards.md) for the verify tags, the word budgets, and where an issue or a lesson goes.
 - Check what this phase needs. If a Phase 0 item is unticked or an earlier phase is not done, stop and list what is missing. Never work around a missing key, account or client answer.
-- If a requirement is ambiguous or rests on an open question, stop and ask.
+- If a requirement is ambiguous or rests on an open question, stop and ask. If a flow shows something that no requirement covers, ask which phase builds it, and add it there as a requirement.
 
 ## 2. Implement
 
