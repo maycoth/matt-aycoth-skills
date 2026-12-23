@@ -64,6 +64,20 @@ function split(...changes) {
   );
 }
 
+// The same sample with 2a, 2b and 2c added after a plain Phase 2.
+function beside(...changes) {
+  const added = ["a", "b", "c"].map(
+    (letter, i) =>
+      `\n## Phase 2${letter}: More of it\nDelivers: R${i + 5}\nNeeds: Phase 2\nDecisions: none\nDone when: it is shown.\n`,
+  );
+  const delivered = [5, 6, 7].map((n) => `- R${n} [check] When it is ${n}, it says so. Why: G2.\n`);
+  return edit(
+    [SPEC, "- R4 [test]", `${delivered.join("")}- R4 [test]`],
+    [PLAN, "Done when: the R4 test passes.\n", `Done when: the R4 test passes.\n${added.join("")}`],
+    ...changes,
+  );
+}
+
 const temp = mkdtempSync(join(tmpdir(), "check-docs-"));
 after(() => rmSync(temp, { recursive: true, force: true }));
 
@@ -190,6 +204,10 @@ const faults = {
   "a letter leads nowhere": [
     split([PLAN, "its history", "its history, as Phase 2c and Phases 1 to 2d say"]),
     `${PLAN} Phase 2c, Phase 2d: not in the plan`,
+  ],
+  "a range of letters beside a plain phase holds a later phase": [
+    beside([PLAN, "Needs: P0-1", "Needs: P0-1, Phases 2a-2c"]),
+    `${PLAN} Phase 1: needs Phase 2a, which is not before it, needs Phase 2b, which is not before it, needs Phase 2c, which is not before it`,
   ],
   "a question blocks nothing": [
     edit([SPEC, " Blocks: R4, Phase 2.", ""]),
@@ -324,6 +342,7 @@ const fine = {
   ),
   // The sample's own "Unblocks: Phase 2" and "Blocks: R4, Phase 2" now mean both.
   "a number that stands for its lettered phases": split(),
+  "a plain phase that has lettered ones after it": beside(),
   "a range that ends at a letter": split([PLAN, "Needs: Phase 2a, P0-2", "Needs: Phases 1 to 2a, P0-2"]),
   "a range of letters": split([PLAN, "its history", "its history through Phases 2a-2b and 1-2"]),
   "a later phase that needs an item cleared long ago": edit([

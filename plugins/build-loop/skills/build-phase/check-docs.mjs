@@ -198,25 +198,23 @@ function phasesIn(text = "") {
 }
 
 // Where the plan splits Phase 7 into 7a, 7b and 7c, "7" gives all three, "7b" gives
-// itself, and "6 to 7b" gives 6, 7a and 7b.
+// itself, and "6 to 7b" gives 6, 7a and 7b. If it also has a plain Phase 7, "7"
+// gives only that one.
 function phaseSpan(first, last = first) {
   const whole = (number) => number.replace(/[a-z]$/i, "");
   const steps = Math.max(0, parseInt(last, 10) - parseInt(first, 10));
   const between = Array.from({ length: steps }, (_, i) => String(parseInt(first, 10) + i + 1));
-  const tooSoon = (number) => whole(number) === whole(first) && number < first;
-  const tooLate = (number) =>
-    last !== whole(last) && whole(number) === whole(last) && number > last;
-  const inside = [whole(first), ...between]
-    .flatMap(partsOf)
-    .filter((number) => !tooSoon(number) && !tooLate(number));
-  const ends = [first, last].filter((number) => number !== whole(number));
-  return [...new Set([...inside, ...ends])];
-}
-
-function partsOf(number) {
-  const numbers = phases.map(({ id }) => id.replace("Phase ", ""));
-  const parts = numbers.filter((other) => /[a-z]$/i.test(other) && other.slice(0, -1) === number);
-  return numbers.includes(number) || !parts.length ? [number] : parts;
+  const lettered = [first, last].filter((number) => number !== whole(number));
+  const planned = phases.map(({ id }) => id.replace("Phase ", ""));
+  const inside = [whole(first), ...between].flatMap((number) => {
+    const all = planned.filter((other) => whole(other) === number);
+    if (lettered.some((end) => whole(end) === number)) {
+      const from = whole(first) === number ? first : number;
+      return all.filter((other) => other >= from && (whole(last) !== number || other <= last));
+    }
+    return all.includes(number) || !all.length ? [number] : all;
+  });
+  return [...new Set([...inside, ...lettered])];
 }
 
 function spread(text, span) {
