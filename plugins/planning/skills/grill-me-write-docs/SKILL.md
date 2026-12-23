@@ -37,7 +37,7 @@ Skip this step for a bug or a small tweak, and go to step 3.
 
 | Situation | Write, in this order |
 |---|---|
-| New product | Product.md, Architecture.md, DESIGN.md if it has a UI, then Requirements.md and Implementation-plan.md for the first piece of work. Seed CLAUDE.md and REVIEW.md last. |
+| New product | Product.md, Requirements.md for the first piece of work, Architecture.md, DESIGN.md if it has a UI, then Implementation-plan.md. Seed CLAUDE.md and REVIEW.md last. |
 | Feature or sprint on an existing product | Requirements.md and Implementation-plan.md in a new work folder. Change a product doc only where this work makes it untrue. |
 | Bug or small tweak | Nothing. Say so, and suggest plan mode and a direct fix. |
 

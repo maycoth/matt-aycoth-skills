@@ -24,13 +24,13 @@ Install a single workflow plugin instead when a repo needs only one stage, such 
 | 3 | Planning | `grill-my-docs` | A person, in a fresh session | Docs checked, risks accepted, open questions listed |
 | 4 | [Build loop](../build-loop/README.md) | `build-phase`, once per phase | A person or Claude, in a fresh session | One pull request per phase |
 
-Step 3 is the gate. No phase is built until the docs pass it. Step 4 repeats until the plan's last phase merges. Then the next sprint starts again at step 1.
+Do step 3 before any phase is built. It is advice, not a gate: `build-phase` doesn't check that the review ran. Step 4 repeats until the plan's last phase merges. Then the next sprint starts again at step 1.
 
 ### A new product
 
 1. Debrief each client call the same day, and file the emails and documents that arrive.
-2. Plan the product: `Product.md`, then `Architecture.md` with the stack chosen from the default stack, then `DESIGN.md` if it has a UI.
-3. Plan the MVP: `Requirements.md`, then `Implementation-plan.md`.
+2. Plan what to build: `Product.md`, then `Requirements.md` for the MVP.
+3. Plan how to build it: `Architecture.md` with the stack chosen from the default stack, then `DESIGN.md` if it has a UI, then `Implementation-plan.md`.
 4. Send the client the open questions. Planning continues around them.
 5. Grill the docs in a fresh session.
 6. Build the plan one phase at a time. A human clears each phase's Phase 0 items, reviews the pull request and merges.
@@ -43,7 +43,7 @@ A sprint on a live product runs the same path in small.
 - **Planning reads the code first.** It brings the product docs back in line with what shipped, moves shipped work folders to `planning-docs/archive/`, and offers the Next items in `future.md` as candidates.
 - **The build loop is unchanged.** One phase, one fresh session, one pull request.
 - **Bugs and small tweaks skip the planning docs.** Plan mode, fix, and a regression test if the bug reached the client.
-- **With live data, be careful.** Migrations stay backward compatible, and risky changes ship behind a flag.
+- **With live data, be careful.** Keep migrations backward compatible, and ship risky changes behind a flag. No skill applies this for you, so once the product is live, write it in `CLAUDE.md`, which every session reads.
 - **Run `/doctor prompt-audit` at the start of each sprint** to cut stale or conflicting instructions.
 
 ## What it expects in a project

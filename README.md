@@ -11,14 +11,14 @@ flowchart LR
         capture[capture-context]
     end
     subgraph planning [Planning]
-        write[grill-me-write-docs] --> gate{grill-my-docs}
+        write[grill-me-write-docs] --> review[grill-my-docs]
     end
     subgraph build [Build loop]
         phase[build-phase] --> pr([Pull request, a human merges])
     end
     source --> capture
     capture -->|debriefs| write
-    gate -->|docs ready| phase
+    review -->|docs ready| phase
     pr -->|next phase| phase
     pr -->|next sprint| source
 ```

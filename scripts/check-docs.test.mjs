@@ -98,13 +98,17 @@ const faults = {
     edit(calmGoal, [FUTURE, "write job status.\n", "write job status.\n\n## Dropped\n- Naps. Why: G4.\n"]),
     nothingNamesIt,
   ],
+  "a journey has no requirement": [
+    edit([SPEC, "## Journey", "## Journey: Dispatcher reopens a job\nWhy: G2\nFlow:\n1. It is open again.\n\n## Journey"]),
+    `${SPEC} Journey: Dispatcher reopens a job: no requirement, so no phase builds it`,
+  ],
   "a requirement has no tag": [edit([SPEC, "R3 [check]", "R3"]), `${SPEC} R3: no verify tag`],
   "a requirement has two tags": [
     edit([SPEC, "[check]", "[check, test]"]),
     `${SPEC} R3: 2 verify tags`,
   ],
   "a why names no goal": [
-    edit([SPEC, "placeholder list. Why: G2.", "placeholder list. Why: it is calmer."]),
+    edit([SPEC, "if there are none. Why: G2.", "if there are none. Why: it is calmer."]),
     `${SPEC} R3: no Why that names a goal`,
   ],
   "a requirement is in no phase": [
@@ -252,9 +256,13 @@ const fine = {
   ]),
   "a wrapped line that starts with another number": edit([
     SPEC,
-    "shows a placeholder list. Why: G2.",
-    "shows the list from\n  R1. Why: G2.",
+    "if there are none. Why: G2.",
+    "or repeats\n  R1. Why: G2.",
   ]),
+  "a scenario whose requirements have their own heading": edit(
+    [SPEC, "## Journey", "## Scenario"],
+    [SPEC, "Requirements:\n", "### Requirements\n\n"],
+  ),
   "a bullet that mentions a number first": edit([
     SPEC,
     "## Journey",

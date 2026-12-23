@@ -27,14 +27,14 @@ Do not use it to write requirements, features or plans. A debrief records and se
    ```
 
    Installed with the skills CLI, the command is `/capture-context`.
-3. The skill fetches the source, files it unchanged in `dev-context/`, reads the earlier debriefs so it can flag what changed, and drafts the debrief beside the source. It works from the latest default branch, or in the main checkout as it is when Git ignores `dev-context/`.
+3. The skill fetches the source, files it unchanged in `dev-context/`, reads the earlier debriefs so it can flag what changed, and drafts the debrief beside the source. A PDF, a Word file or anything else that isn't plain text also gets a text copy. The skill works from the latest default branch, or in the main checkout as it is when Git ignores `dev-context/`.
 4. For a call, it asks whoever ran it the debrief questions, one at a time, skipping any the transcript already answers:
    - What mattered most to them that they said least about?
    - Was anything agreed before or after the recording?
    - Who decides, and did they sound convinced?
    - Which ask is bigger or smaller than it sounds?
    - What worried you?
-5. You correct the draft, and the skill commits the source and the debrief together and offers to push them or open a pull request. If Git ignores `dev-context/`, it leaves them uncommitted in the main checkout.
+5. You correct the draft, and the skill commits the source and the debrief together and offers to push them or open a pull request. If Git ignores `dev-context/`, it leaves them uncommitted in the main checkout. If Git ignores only an original, such as a PDF, it keeps that file in the main checkout, says where it is, and asks before it commits the text copy.
 
 ## What it leaves behind
 
@@ -42,12 +42,16 @@ Do not use it to write requirements, features or plans. A debrief records and se
 dev-context/
   2026-12-12-call-kickoff.md            the source, unchanged, speaker names kept
   2026-12-12-call-kickoff.debrief.md    the debrief, about 800 words at most
+  2026-12-14-doc-rates.pdf              a source that isn't plain text, as the client sent it
+  2026-12-14-doc-rates.md               everything it says and shows, so any session can read it
+  2026-12-14-doc-rates.debrief.md
 ```
 
-A debrief has up to five sections, and leaves out any that would be empty:
+A debrief has up to six sections, and leaves out any that would be empty:
 
 - **Asks.** Each one is tagged as a problem, goal, proposed solution or constraint, and carries a quote. A proposed solution also names the problem behind it and one other way to solve it.
 - **Decisions.** What was decided, and who decided.
+- **Facts.** What the client told us that is neither, such as prices or opening hours, so planning knows it is there.
 - **Open questions.** Each with an owner, the client or us.
 - **Changed or contradicted.** What differs from an earlier debrief or another speaker, with both quotes. Contradictions are listed, never resolved.
 - **Not in the transcript.** The engineer's read of the meeting, in their words.
@@ -56,7 +60,7 @@ A debrief has up to five sections, and leaves out any that would be empty:
 
 - A git repository. The skill commits what it files.
 - A `dev-context/` folder at the repo root. The skill creates it on first use.
-- File names of the form `YYYY-MM-DD-<call|email|doc>-<slug>.md`, dated by the meeting or the last email. The debrief takes the same name with `.debrief.md`.
+- File names of the form `YYYY-MM-DD-<call|email|doc>-<slug>.md`, dated by the meeting, the last email, or the day the client sent the document. The debrief takes the same name with `.debrief.md`, and a source that isn't plain text also keeps its original under its own extension.
 - `dev-context/` treated as reference only. The project's `CLAUDE.md` should say to read a debrief when a requirement is unclear and never to load the folder whole.
 - A private repository, because client transcripts and emails are committed as they are. To keep them out of Git instead, ignore `dev-context/`. The files then exist only in the main checkout on the machine that captured them, so plan and review on that machine. First run `git log --all --oneline -- dev-context/`. If it lists any commits, client files are already in the history, and ignoring the folder doesn't remove them from there or from the remote.
 

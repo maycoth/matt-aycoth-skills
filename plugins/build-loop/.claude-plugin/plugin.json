@@ -1,6 +1,6 @@
 {
   "name": "build-loop",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Build loop workflow. Builds one phase of an implementation plan from start to pull request and verifies each requirement by its tag. One skill: build-phase.",
   "author": {
     "name": "Matt Aycoth",
