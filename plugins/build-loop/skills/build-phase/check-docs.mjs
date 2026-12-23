@@ -19,7 +19,8 @@
 //   Questions     Each says what it blocks.
 //   Numbers       Each G, R, Q, P0 and Phase number is defined once, and none is
 //                 mentioned that isn't defined. No other work folder has used
-//                 the same R number.
+//                 the same R number. If the plan splits Phase 7 into 7a and 7b,
+//                 "Phase 7" means both.
 //   Links         Each relative link opens a file.
 //   Size          Each doc that has a word budget is inside it.
 
@@ -188,10 +189,34 @@ function phasesIn(text = "") {
   const number = "\\d+(?:\\.\\d+)?[a-z]?\\b";
   const between = "(?:[\\s,&–-]|and\\b|to\\b|through\\b|phases?\\b)+";
   const list = new RegExp(`${notElsewhere}\\bphases?\\s+(${number}(?:${between}${number})*)`, "gi");
-  const span = /(\d+(?:\.\d+)?[a-z]?)(?:\s*(?:-|–|to|through)\s*(?:phases?\s*)?(\d+))?/gi;
+  const to = "\\s*(?:-|–|to|through)\\s*(?:phases?\\s*)?";
+  const span = new RegExp(`(${number})(?:${to}(${number}))?`, "gi");
   return [...text.matchAll(list)]
-    .flatMap(([, run]) => spread(run, span))
+    .flatMap(([, run]) => [...run.matchAll(span)])
+    .flatMap(([, first, last]) => phaseSpan(first, last))
     .map((number) => `Phase ${number}`);
+}
+
+// Where the plan splits Phase 7 into 7a, 7b and 7c, "7" gives all three, "7b" gives
+// itself, and "6 to 7b" gives 6, 7a and 7b.
+function phaseSpan(first, last = first) {
+  const whole = (number) => number.replace(/[a-z]$/i, "");
+  const steps = Math.max(0, parseInt(last, 10) - parseInt(first, 10));
+  const between = Array.from({ length: steps }, (_, i) => String(parseInt(first, 10) + i + 1));
+  const tooSoon = (number) => whole(number) === whole(first) && number < first;
+  const tooLate = (number) =>
+    last !== whole(last) && whole(number) === whole(last) && number > last;
+  const inside = [whole(first), ...between]
+    .flatMap(partsOf)
+    .filter((number) => !tooSoon(number) && !tooLate(number));
+  const ends = [first, last].filter((number) => number !== whole(number));
+  return [...new Set([...inside, ...ends])];
+}
+
+function partsOf(number) {
+  const numbers = phases.map(({ id }) => id.replace("Phase ", ""));
+  const parts = numbers.filter((other) => /[a-z]$/i.test(other) && other.slice(0, -1) === number);
+  return numbers.includes(number) || !parts.length ? [number] : parts;
 }
 
 function spread(text, span) {

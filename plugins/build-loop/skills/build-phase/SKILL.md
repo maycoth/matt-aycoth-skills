@@ -46,7 +46,7 @@ Then run lint, typecheck and the full test suite. Go on only when all pass.
 ## 5. Record
 
 - Update Status in Implementation-plan.md: add this phase to Done, set the current and next phase, and remove the known issues this phase settled.
-- Fix every line that this phase, or a decision the engineer made during it, made untrue: in Requirements.md and the rest of the plan, as well as Product.md, Architecture.md, DESIGN.md and CLAUDE.md. Rewrite in place and stay inside the word budgets.
+- Fix every line that this phase, or a decision the engineer made during it, made untrue: in Requirements.md and the rest of the plan, as well as Product.md, Architecture.md, DESIGN.md and CLAUDE.md, including a folder's own CLAUDE.md. Rewrite in place and stay inside the word budgets.
 - For anything that went wrong or surprised you, follow "Where a lesson goes" in doc-standards.md. Most phases record nothing.
 - Run the doc check that doc-standards.md describes. Fix what this phase broke, and put any other failure in your report:
 
