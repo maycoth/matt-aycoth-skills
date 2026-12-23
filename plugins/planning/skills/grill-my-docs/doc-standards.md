@@ -151,6 +151,7 @@ Rules:
 - Each phase is a vertical slice that can be shown working, sized for one session and one pull request.
 - The riskiest phase comes first. Phases waiting on a client answer come last.
 - Phases are built in the order they appear. One added later takes the next free number, because renumbering leaves old mentions pointing at the wrong phase.
+- A phase too big for one session can be split into lettered phases, such as 7a, 7b and 7c. "Phase 7" then means all of them.
 - Every requirement appears in exactly one phase.
 - Every phase has Delivers, Needs, Decisions and Done when, with "none" where there is nothing to say. Needs names the Phase 0 items and the earlier phases it builds on.
 - Phases hold decisions, not code. A choice that several phases share goes in Architecture.md, because each phase is built in a fresh session that would make it again.
@@ -200,8 +201,8 @@ Where the session that must act on it will look. A build session reads Status, i
 The cheapest place that prevents a repeat, in this order:
 
 1. A test or lint rule.
-2. A path-scoped rule in `.claude/rules/`.
-3. One line in CLAUDE.md, only if nearly every task needs it.
+2. A rule beside the code it covers: in that folder's own `CLAUDE.md` if the repo keeps those, otherwise a path-scoped rule in `.claude/rules/`.
+3. One line in the root CLAUDE.md, only if nearly every task needs it.
 
 A choice with a reason goes in Decisions.md. If none of these fits, record nothing.
 
